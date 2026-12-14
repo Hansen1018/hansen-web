@@ -5,8 +5,8 @@ const SITE_URL = 'https://hansendong.top'
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f6fb' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0c12' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
   colorScheme: 'light dark',
   width: 'device-width',

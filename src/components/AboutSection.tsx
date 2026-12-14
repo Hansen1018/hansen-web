@@ -20,7 +20,7 @@ export default function AboutSection() {
           {profile.about.highlights.map((h, i) => (
             <li
               key={i}
-              className="flex flex-col gap-1.5 bg-white/[0.02] px-5 py-[22px] transition-colors duration-300 hover:bg-white/[0.04]"
+              className="flex flex-col gap-1.5 bg-card px-5 py-[22px] transition-colors duration-300 hover:bg-accent"
             >
               <span className="font-mono text-[11px] tracking-[0.16em] text-[var(--ink-3)] uppercase">
                 {h.label}
