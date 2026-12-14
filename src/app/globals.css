@@ -1,9 +1,11 @@
+@layer theme, base, components, utilities;
 /* Tailwind v4: theme + utilities only for now. Preflight is deliberately
    NOT imported yet — it resets heading sizes/weights that the legacy CSS
    relies on. It gets enabled in the final migration step, once every
    component styles its own typography. */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
 /* Generated from tokens.json — do not edit. */
 @import "../styles/tokens.generated.css";
 @import "../styles/tailwind-theme.generated.css";
@@ -79,17 +81,22 @@ body {
   z-index: 1;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* Element defaults go in @layer base so Tailwind utilities can override them:
+   unlayered rules would beat every utility class (that is what made
+   `bg-white/[0.09]` on a shadcn Button compute to transparent). */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  cursor: pointer;
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
 }
 
 ::selection {

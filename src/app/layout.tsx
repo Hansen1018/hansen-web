@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import '../styles/tokens.generated.css'
 import './globals.css'
 import '../styles/background-layer.css'
 import '../styles/side-nav.css'
@@ -14,7 +13,6 @@ import '../styles/timeline-section.css'
 import '../styles/side-hustle-section.css'
 import '../styles/contact-section.css'
 import '../styles/page-layout.css'
-import '../styles/theme-toggle.css'
 import '../styles/utilities.css'
 
 const SITE_URL = 'https://hansendong.top'

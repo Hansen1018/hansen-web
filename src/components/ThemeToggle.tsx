@@ -1,16 +1,18 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 type Theme = 'dark' | 'light'
 
 /**
  * ThemeToggle — top-right floating button, toggles data-theme and writes localStorage.
- * Renders Sun icon by default (assumes dark), so SSR / first paint also shows an icon.
- * Client-side mount: reads actual value from data-theme and corrects.
+ * Built on the shadcn Button (icon size) so it shares focus rings, disabled and
+ * keyboard behaviour with every other control on the site.
  *
  * The toggle is disabled until mount (data-theme synced) to prevent the pre-mount
- * click race where toggle() would write a value based on the SSR-default `dark`
+ * click race where toggling would write a value based on the SSR-default `dark`
  * regardless of the user's actually-selected theme.
  */
 export default function ThemeToggle() {
@@ -34,7 +36,6 @@ export default function ThemeToggle() {
       localStorage.setItem('theme', next)
     } catch (err) {
       // localStorage may be unavailable (private mode, disabled, quota).
-      // Quiet in production; surface in dev for debugging.
       if (process.env.NODE_ENV !== 'production') {
         // eslint-disable-next-line no-console
         console.warn('theme persist failed', err)
@@ -43,7 +44,6 @@ export default function ThemeToggle() {
   }
 
   // After mount: dark → show Sun (click to go light); light → show Moon (click to go dark)
-  // Before mount: always Sun (default dark on first visit)
   const isDark = !mounted || theme === 'dark'
   const label = !mounted
     ? '主题切换'
@@ -52,55 +52,35 @@ export default function ThemeToggle() {
       : '切换到深色模式'
 
   return (
-    <button
+    <Button
       ref={buttonRef}
       type="button"
-      className="theme-toggle"
+      variant="ghost"
+      size="icon"
+      data-testid="theme-toggle"
       onClick={toggle}
       aria-label={label}
       title={label}
       aria-disabled={!mounted}
+      className={[
+        // geometry + glass surface, matching the previous .theme-toggle rules 1:1
+        'fixed top-[18px] right-[18px] z-50 size-10 rounded-full',
+        'border border-white/18 bg-white/[0.09] text-white/[0.82]',
+        'shadow-[var(--glass-shadow)] backdrop-blur-[24px] backdrop-saturate-[1.4]',
+        'transition-[color,background,border-color,transform] duration-200',
+        'hover:bg-white/[0.14] hover:text-white hover:border-white/[0.28] hover:scale-[1.06]',
+        'active:scale-[0.94]',
+        'aria-disabled:cursor-default',
+        // ≤720px: nudged left so it clears the mobile menu button
+        'max-[720px]:top-[14px] max-[720px]:right-16 max-[720px]:size-9',
+        // light theme
+        '[[data-theme=light]_&]:bg-white/[0.78] [[data-theme=light]_&]:border-[rgba(8,12,24,0.14)] [[data-theme=light]_&]:text-[rgba(8,12,24,0.78)]',
+        '[[data-theme=light]_&]:hover:bg-white/[0.92] [[data-theme=light]_&]:hover:text-[rgba(8,12,24,0.94)] [[data-theme=light]_&]:hover:border-[rgba(8,12,24,0.24)]',
+      ].join(' ')}
     >
-      <span className="theme-toggle__icon" aria-hidden="true" suppressHydrationWarning>
-        {isDark ? <SunIcon /> : <MoonIcon />}
+      <span aria-hidden="true" suppressHydrationWarning className="inline-flex items-center justify-center text-inherit">
+        {isDark ? <Sun size={18} strokeWidth={1.7} /> : <Moon size={18} strokeWidth={1.7} />}
       </span>
-    </button>
-  )
-}
-
-function SunIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
-  )
-}
-
-function MoonIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </svg>
+    </Button>
   )
 }
