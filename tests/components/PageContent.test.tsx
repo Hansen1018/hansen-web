@@ -181,7 +181,7 @@ describe('PageContent — initial state on mount', () => {
   it('renders the below-hero wrapper with `is-lifted` only when scrollFaded is true', () => {
     installHarness({ thresholdCssVar: '24px', initialScrollY: 1000 })
     const { container } = render(<PageContent />)
-    const wrapper = container.querySelector('.below-hero')
+    const wrapper = container.querySelector('[data-slot="below-hero"]')
     expect(wrapper?.className).toContain('is-lifted')
   })
 })

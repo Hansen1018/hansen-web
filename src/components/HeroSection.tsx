@@ -18,6 +18,9 @@ const HERO_SOCIALS = profile.socials.map((s) => ({
 // Avatar dimensions match GitHub avatar size used in profile.avatar (?s=460).
 const AVATAR_SIZE = 460
 
+// Entrance animation: fade + 8px rise. Delays come from the markup.
+const FADE_UP = 'opacity-0 translate-y-2 animate-fade-up motion-reduce:animate-none motion-reduce:translate-y-0 motion-reduce:opacity-100'
+
 /**
  * HeroSection — first screen: avatar / social / status chips / typewriter name / CTA / scroll indicator.
  * Typewriter loops profile.name, controlled by type/delete state machine.
@@ -87,16 +90,16 @@ export default function HeroSection({ scrollFaded = false }: HeroSectionProps) {
   }, [word])
 
   return (
-    <section id="hero" className="hero">
-      <div className="hero__inner">
-        <div className="hero__avatar fade-up" style={{ animationDelay: '.05s' }}>
-          <div className="hero__avatar-ring"></div>
+    <section id="hero" className="relative grid min-h-screen place-items-center pt-[120px] pb-20">
+      <div className="mx-auto flex w-full max-w-[720px] flex-col items-center text-center">
+        <div className={`relative mb-9 size-28 ${FADE_UP}`} style={{ animationDelay: '.05s' }}>
+          <div className="absolute -inset-2.5 animate-ring-spin rounded-full bg-[conic-gradient(from_180deg,var(--accent-1),var(--accent-2),var(--accent-3),var(--accent-1))] opacity-55 blur-[14px]" />
           {profile.avatar && !imgErr ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={profile.avatar}
               alt={`${profile.name} avatar`}
-              className="hero__avatar-img"
+              className="absolute inset-0 z-[1] size-full rounded-full border border-[var(--line-strong)] bg-[var(--bg-1)] object-cover shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_40px_-20px_rgba(0,0,0,0.6)]"
               width={AVATAR_SIZE}
               height={AVATAR_SIZE}
               decoding="async"
@@ -104,26 +107,29 @@ export default function HeroSection({ scrollFaded = false }: HeroSectionProps) {
               onError={() => setImgErr(true)}
             />
           ) : (
-            <div className="hero__avatar-core">
+            <div className="absolute inset-0 grid place-items-center rounded-full border border-[var(--line-strong)] bg-[linear-gradient(135deg,#1a1d28_0%,#0e1018_100%)] text-[42px] font-semibold tracking-[-0.02em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_40px_-20px_rgba(0,0,0,0.6)]">
               <span>{profile.initials}</span>
             </div>
           )}
           <span
-            className="hero__status"
+            className="absolute right-1 bottom-1 z-[2] grid size-[22px] place-items-center rounded-full bg-[var(--bg-0)]"
             role="status"
             aria-label={profile.availability}
             title={profile.availability}
           >
-            <span className="hero__status-dot" aria-hidden="true"></span>
+            <span
+              aria-hidden="true"
+              className="size-3 animate-pulse-dot rounded-full bg-[var(--accent-success)] shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent-success)_18%,transparent),0_0_12px_var(--accent-success-glow)] motion-reduce:animate-none"
+            />
           </span>
         </div>
 
-        <div className="hero__socials fade-up" style={{ animationDelay: '.1s' }}>
+        <div className={`-mt-4 mb-[22px] inline-flex items-center gap-2 ${FADE_UP}`} style={{ animationDelay: '.1s' }}>
           {HERO_SOCIALS.map((s) => (
             <a
               key={s.label}
               href={s.url}
-              className={`social-icon social-icon--${s.icon}`}
+              className="grid size-9 place-items-center rounded-full border border-[var(--line)] bg-white/[0.035] text-[var(--ink-2)] no-underline transition-[background,border-color,color,transform] duration-[250ms] hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:bg-white/[0.08] hover:text-[var(--ink-1)]"
               target="_blank"
               rel="noopener noreferrer"
               title={`${s.label}: ${s.handle || s.url}`}
@@ -139,40 +145,58 @@ export default function HeroSection({ scrollFaded = false }: HeroSectionProps) {
           ))}
         </div>
 
-        <div className="hero__chips fade-up" style={{ animationDelay: '.15s' }}>
-          <span className="chip">
-            <span className="chip__dot chip__dot--green" aria-hidden="true"></span>
+        <div className={`mb-7 inline-flex flex-wrap justify-center gap-2 ${FADE_UP}`} style={{ animationDelay: '.15s' }}>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.035] px-3.5 py-1.5 font-mono text-xs leading-[normal] tracking-[0.02em] text-[var(--ink-2)] transition-[background,border-color,color,transform] duration-[250ms] hover:-translate-y-px hover:border-[var(--line-strong)] hover:bg-white/[0.07] hover:text-[var(--ink-1)]">
+            <span
+              aria-hidden="true"
+              className="size-[7px] flex-none animate-pulse-dot rounded-full bg-[var(--accent-success)] shadow-[0_0_0_2px_color-mix(in_srgb,var(--accent-success)_18%,transparent),0_0_8px_var(--accent-success-glow)] motion-reduce:animate-none"
+            />
             {profile.status}
           </span>
-          <span className="chip">
-            <span className="chip__dot chip__dot--cyan" aria-hidden="true"></span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.035] px-3.5 py-1.5 font-mono text-xs leading-[normal] tracking-[0.02em] text-[var(--ink-2)] transition-[background,border-color,color,transform] duration-[250ms] hover:-translate-y-px hover:border-[var(--line-strong)] hover:bg-white/[0.07] hover:text-[var(--ink-1)]">
+            <span
+              aria-hidden="true"
+              className="size-[7px] flex-none rounded-full bg-[var(--accent-2)] shadow-[0_0_0_2px_color-mix(in_srgb,var(--accent-2)_18%,transparent),0_0_8px_rgba(34,211,238,0.5)]"
+            />
             {profile.location}
           </span>
-          <span className="chip">
-            <span className="chip__dot chip__dot--violet" aria-hidden="true"></span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.035] px-3.5 py-1.5 font-mono text-xs leading-[normal] tracking-[0.02em] text-[var(--ink-2)] transition-[background,border-color,color,transform] duration-[250ms] hover:-translate-y-px hover:border-[var(--line-strong)] hover:bg-white/[0.07] hover:text-[var(--ink-1)]">
+            <span
+              aria-hidden="true"
+              className="size-[7px] flex-none rounded-full bg-[var(--accent-1)] shadow-[0_0_0_2px_color-mix(in_srgb,var(--accent-1)_18%,transparent),0_0_8px_rgba(124,92,255,0.5)]"
+            />
             {profile.availability}
           </span>
         </div>
 
-        <h1 className="hero__name fade-up" style={{ animationDelay: '.22s' }}>
-          <span className="hero__hi">👋 Hi, I&apos;m</span>
-          <span className="hero__name-text">
+        <h1 className={`m-0 flex flex-col items-center gap-2 leading-none ${FADE_UP}`} style={{ animationDelay: '.22s' }}>
+          <span className="text-[length:clamp(14px,1.6vw,16px)] font-normal tracking-[0.04em] text-[var(--ink-3)]">
+            👋 Hi, I&apos;m
+          </span>
+          <span data-slot="hero-name-text" className="bg-[linear-gradient(180deg,var(--ink-1)_0%,var(--ink-3)_100%)] bg-clip-text text-[length:clamp(48px,9vw,96px)] font-bold tracking-[-0.04em] text-transparent max-[720px]:text-[length:clamp(40px,13vw,72px)]">
             {typed}
-            <span className="hero__name-caret" aria-hidden="true"></span>
-            <span className="hero__name-dot">.</span>
+            <span
+              aria-hidden="true"
+              data-slot="hero-caret"
+              className="ml-1 -mb-[0.05em] inline-block h-[0.85em] w-1 animate-caret-blink rounded-[2px] bg-[image:var(--accent-grad)] align-middle motion-reduce:animate-none"
+            />
+            <span className="ml-0.5 inline-block bg-[image:var(--accent-grad)] bg-clip-text text-transparent">.</span>
           </span>
         </h1>
 
-        <p className="hero__role fade-up" style={{ animationDelay: '.3s' }}>
+        <p className={`m-0 mt-6 text-[length:clamp(16px,2vw,20px)] font-normal tracking-[-0.005em] text-[var(--ink-2)] ${FADE_UP}`} style={{ animationDelay: '.3s' }}>
           {profile.role}
         </p>
 
-        <p className="hero__tagline fade-up" style={{ animationDelay: '.38s' }}>
+        <p className={`mx-auto mt-3 mb-0 max-w-[520px] text-[15px] leading-[1.7] text-[var(--ink-3)] ${FADE_UP}`} style={{ animationDelay: '.38s' }}>
           {profile.tagline}
         </p>
 
-        <div className="hero__cta fade-up" style={{ animationDelay: '.46s' }}>
-          <a href="#projects" className="btn btn--primary">
+        <div className={`mt-9 flex gap-3 ${FADE_UP}`} style={{ animationDelay: '.46s' }}>
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 rounded-full bg-[image:var(--accent-grad)] px-[22px] py-3 text-sm leading-[normal] font-medium tracking-[0.01em] text-white no-underline shadow-[0_10px_30px_-10px_rgba(124,92,255,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] transition-[transform,box-shadow] duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(124,92,255,0.7),inset_0_1px_0_rgba(255,255,255,0.25)]"
+          >
             查看作品
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
@@ -188,15 +212,24 @@ export default function HeroSection({ scrollFaded = false }: HeroSectionProps) {
             href="https://blog.hansendong.top/about"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn--ghost"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.04] px-[22px] py-3 text-sm leading-[normal] font-medium tracking-[0.01em] text-[var(--ink-1)] no-underline backdrop-blur-[8px] transition-[transform,background,border-color] duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:bg-white/[0.08]"
           >
             联系我
           </a>
         </div>
       </div>
 
-      <a href="#about" className={`hero__scroll${scrollFaded ? ' is-faded' : ''}`} aria-label="向下滚动" aria-hidden={scrollFaded || undefined} tabIndex={scrollFaded ? -1 : undefined}>
-        <span className="hero__scroll-line" aria-hidden="true"></span>
+      <a
+        href="#about"
+        aria-label="向下滚动"
+        aria-hidden={scrollFaded || undefined}
+        tabIndex={scrollFaded ? -1 : undefined}
+        className={`absolute bottom-[var(--scroll-pill-gap,32px)] left-1/2 grid h-[var(--scroll-pill-height,38px)] w-[22px] -translate-x-1/2 place-items-start justify-items-center rounded-full border-[1.5px] border-[var(--line-strong)] pt-1.5 transition-[border-color,opacity] duration-300 [&.is-faded]:pointer-events-none [&.is-faded]:opacity-0 hover:border-[var(--ink-2)] motion-reduce:transition-none ${scrollFaded ? 'is-faded' : ''}`}
+      >
+        <span
+          aria-hidden="true"
+          className="h-2 w-[1.5px] animate-scroll-line rounded-[2px] bg-[var(--ink-2)] motion-reduce:animate-none"
+        />
       </a>
     </section>
   )

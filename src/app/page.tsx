@@ -9,7 +9,7 @@ export default function HomePage() {
       <BackgroundLayer />
       <NavController />
       <ThemeToggle />
-      <main className="page">
+      <main className="relative z-[1] mx-auto max-w-[1180px] px-[clamp(20px,4vw,56px)]">
         <PageContent />
       </main>
     </>

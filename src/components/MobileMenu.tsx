@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { navSections } from '@/data/profile'
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
 interface MobileMenuProps {
   active: string
@@ -9,108 +10,124 @@ interface MobileMenuProps {
 }
 
 /**
- * MobileMenu — mobile hamburger menu + drawer + backdrop.
- * Body scroll lock uses overflow:hidden when open, restored to its prior value on
- * close/unmount (preserves any other component's scroll lock).
- * Focus moves to the first drawer link on open and back to the trigger on close.
+ * MobileMenu — mobile hamburger + right-side drawer, built on the shadcn Sheet
+ * (Radix Dialog): focus trap, Escape-to-close, aria wiring, inert background and
+ * body scroll lock all come from Radix instead of hand-rolled effects.
  */
 export default function MobileMenu({ active, onJump }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const drawerRef = useRef<HTMLElement>(null)
-  const prevOverflowRef = useRef<string>('')
 
-  // Snapshot the initial body.overflow on mount so we never clobber it.
-  useEffect(() => {
-    prevOverflowRef.current = document.body.style.overflow
-    return () => {
-      document.body.style.overflow = prevOverflowRef.current
-    }
-  }, [])
-
-  const openMenu = () => {
-    if (open) return
-    setOpen(true)
-    document.body.style.overflow = 'hidden'
-    // Move focus to the first drawer link after the drawer renders.
-    requestAnimationFrame(() => {
-      const firstLink = drawerRef.current?.querySelector<HTMLButtonElement>('.m-menu-link')
-      firstLink?.focus()
-    })
-  }
-  const closeMenu = () => {
-    if (!open) return
-    setOpen(false)
-    document.body.style.overflow = prevOverflowRef.current
-    // Restore focus to the trigger button so keyboard users don't lose their place.
-    requestAnimationFrame(() => triggerRef.current?.focus())
-  }
-  const toggle = () => (open ? closeMenu() : openMenu())
   const jump = (id: string) => {
-    closeMenu()
+    setOpen(false)
     onJump(id)
   }
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) closeMenu()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open])
-
   return (
-    <>
-      <button
-        ref={triggerRef}
-        type="button"
-        className="m-menu-btn"
-        aria-expanded={open}
-        aria-controls="mobile-menu-drawer"
-        aria-label="菜单"
-        onClick={toggle}
-      >
-        <span className={`m-menu-icon${open ? ' is-open' : ''}`}>
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-      </button>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <button
+          ref={triggerRef}
+          type="button"
+          data-testid="mobile-menu-trigger"
+          aria-label="菜单"
+          className={[
+            'hidden max-[900px]:inline-flex',
+            'fixed top-[14px] right-[14px] z-100 size-9 items-center justify-center rounded-full p-0',
+            'border border-[var(--glass-border)] bg-[var(--glass-bg)]',
+            'shadow-[var(--glass-shadow)] backdrop-blur-[20px] backdrop-saturate-[1.4]',
+            'text-[var(--ink-1)] cursor-pointer transition-[background,border-color,transform] duration-200',
+            'hover:bg-[var(--glass-bg-hover)] hover:border-[var(--line-strong)] hover:scale-[1.06]',
+            'active:scale-[0.94]',
+          ].join(' ')}
+        >
+          <span className="relative flex h-[14px] w-5 flex-col justify-between" aria-hidden="true">
+            <span className="block h-0.5 rounded-[1px] bg-current" />
+            <span className="block h-0.5 rounded-[1px] bg-current" />
+            <span className="block h-0.5 rounded-[1px] bg-current" />
+          </span>
+        </button>
+      </SheetTrigger>
 
-      <div
-        className={`m-menu-backdrop${open ? ' is-open' : ''}`}
-        onClick={closeMenu}
-        aria-hidden="true"
-      ></div>
-
-      <nav
-        ref={drawerRef}
-        id="mobile-menu-drawer"
-        className={`m-menu-drawer${open ? ' is-open' : ''}`}
+      <SheetContent
+        side="right"
+        showCloseButton={false}
+        overlayClassName="bg-black/55 backdrop-blur-[4px] transition-opacity duration-250"
+        data-testid="mobile-menu-drawer"
         aria-label="主导航"
+        className={[
+          // geometry
+          'w-[min(260px,72vw)] max-w-[min(260px,72vw)] gap-0 border-l border-[var(--glass-border)]',
+          'pt-[72px] px-4 pb-6',
+          'bg-[rgba(14,16,22,0.92)] shadow-[-12px_0_40px_rgba(0,0,0,0.5)]',
+          'backdrop-blur-[24px] backdrop-saturate-[1.6]',
+          'overflow-y-auto overscroll-contain',
+          // slide instead of shadcn's default enter/exit keyframes
+          'animate-none data-[state=open]:animate-none data-[state=closed]:animate-none',
+          'transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
+          'data-[state=closed]:translate-x-full data-[state=open]:translate-x-0',
+        ].join(' ')}
       >
-        <ul className="m-menu-list">
+        <SheetTitle className="sr-only">主导航</SheetTitle>
+        <SheetClose asChild>
+          <button
+            type="button"
+            data-testid="mobile-menu-close"
+            aria-label="关闭菜单"
+            className={[
+              'fixed top-[14px] right-[14px] z-100 inline-flex size-9 items-center justify-center rounded-full p-0',
+              'border border-[var(--glass-border)] bg-[var(--glass-bg)]',
+              'shadow-[var(--glass-shadow)] backdrop-blur-[20px] backdrop-saturate-[1.4]',
+              'text-[var(--ink-1)] cursor-pointer transition-[background,border-color,transform] duration-200',
+              'hover:bg-[var(--glass-bg-hover)] hover:border-[var(--line-strong)] hover:scale-[1.06]',
+              'active:scale-[0.94]',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-1)]',
+            ].join(' ')}
+          >
+            <span className="relative flex h-[14px] w-5 flex-col justify-between" aria-hidden="true">
+              <span className="block h-0.5 translate-y-[6px] rotate-45 rounded-[1px] bg-current" />
+              <span className="block h-0.5 rounded-[1px] bg-current opacity-0" />
+              <span className="block h-0.5 -translate-y-[6px] -rotate-45 rounded-[1px] bg-current" />
+            </span>
+          </button>
+        </SheetClose>
+        <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
           {navSections.map((s) => {
             const isActive = active === s.id
             return (
-              <li key={s.id} className={`m-menu-item${isActive ? ' is-active' : ''}`}>
+              <li key={s.id}>
                 <button
                   type="button"
-                  className="m-menu-link"
                   aria-current={isActive ? 'true' : undefined}
                   onClick={() => jump(s.id)}
+                  className={[
+                    'flex w-full items-center gap-3.5 rounded-[var(--radius-sm)] border-0 px-3.5 py-3 text-left',
+                    'font-mono text-sm tracking-[0.06em] cursor-pointer',
+                    'transition-[color,background] duration-200',
+                    // The drawer surface is a fixed dark glass (rgba(14,16,22,.92))
+                    // in BOTH themes, so its labels are fixed light-tinted too —
+                    // theme tokens would turn them dark-on-dark in light mode.
+                    isActive ? 'bg-transparent text-white/[0.96]' : 'bg-transparent text-white/[0.48]',
+                    'hover:bg-white/[0.06] hover:text-white/[0.96]',
+                    'focus-visible:bg-white/[0.06] focus-visible:text-white/[0.96] focus-visible:outline-none',
+                  ].join(' ')}
                 >
-                  <span className="m-menu-dot" aria-hidden="true"></span>
-                  <span className="m-menu-label">{s.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className={[
+                      'size-2 shrink-0 rounded-full bg-current transition-[transform,background,box-shadow] duration-300',
+                      isActive
+                        ? 'scale-[1.35] bg-[image:var(--accent-grad)] shadow-[0_0_0_3px_rgba(124,92,255,0.18),0_0_14px_rgba(124,92,255,0.45)]'
+                        : '',
+                    ].join(' ')}
+                  />
+                  <span>{s.label}</span>
                 </button>
               </li>
             )
           })}
         </ul>
-      </nav>
-    </>
+      </SheetContent>
+    </Sheet>
   )
 }

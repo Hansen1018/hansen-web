@@ -19,16 +19,15 @@ import ContactSection from './ContactSection'
  * IntersectionObserver fade-in for every section below the hero — this
  * wrapper only repositions them, never hides them.
  *
- * Cross-file geometry contract — single source of truth lives in
- * `src/app/globals.css :root`:
- *   - --scroll-pill-gap (32px) + --scroll-pill-height (38px) consumed by
- *     .hero__scroll (hero-section.css) and .below-hero.is-lifted
- *     (page-layout.css) via var().
- *   - --scroll-fade-threshold (24px) read here via getComputedStyle in
- *     the layout effect below; SCROLL_FADE_THRESHOLD_FALLBACK covers
- *     SSR + missing var.
- *   - .hero__scroll opacity .7s cubic-bezier(.22,1,.36,1) in
- *     `hero-section.css` (same curve as the transform).
+ * Geometry contract — single source of truth is tokens.json →
+ * tokens.generated.css:
+ *   - --scroll-pill-gap (32px) + --scroll-pill-height (38px) are consumed by
+ *     the hero scroll pill and by the is-lifted transform below.
+ *   - --scroll-fade-threshold (24px) is read here via getComputedStyle in the
+ *     layout effect below; SCROLL_FADE_THRESHOLD_FALLBACK covers SSR and a
+ *     missing var.
+ *   - The pill's opacity transition and the lift transform share the same
+ *     0.7s cubic-bezier(.22,1,.36,1) curve.
  */
 // SSR / missing-var fallback for the --scroll-fade-threshold read in the
 // layout effect below. JSDoc above describes the single source of truth.
@@ -85,7 +84,10 @@ export default function PageContent() {
   return (
     <>
       <HeroSection scrollFaded={scrollFaded} />
-      <div className={`below-hero${scrollFaded ? ' is-lifted' : ''}`}>
+      <div
+        data-slot="below-hero"
+        className={`transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [&.is-lifted]:-mb-[70px] [&.is-lifted]:-translate-y-[70px] motion-reduce:transition-none motion-reduce:[&.is-lifted]:mb-0 motion-reduce:[&.is-lifted]:translate-y-0 ${scrollFaded ? 'is-lifted' : ''}`}
+      >
         <AboutSection />
         <ProjectsSection />
         <SkillsSection />

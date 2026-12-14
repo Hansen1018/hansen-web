@@ -1,95 +1,23 @@
-:root {
-  /* —— Colors —— */
-  --bg-0: #0a0c12;
-  --bg-1: #0f121a;
-  --ink-1: rgba(255, 255, 255, 0.96);
-  --ink-2: rgba(255, 255, 255, 0.72);
-  --ink-3: rgba(255, 255, 255, 0.48);
-  --ink-4: rgba(255, 255, 255, 0.28);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+@layer theme, base, components, utilities;
+/* Tailwind v4, full stack: preflight + theme + utilities. Every component
+   carries its own typography, so the preflight reset is safe now. */
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+/* Motion keyframes + animate-* theme entries must live in the same Tailwind
+   compile unit as the utilities that reference them. */
+@import "../styles/motion.css";
+/* Generated from tokens.json — do not edit. */
+@import "../styles/tokens.generated.css";
+@import "../styles/tailwind-theme.generated.css";
 
-  --glass-bg: rgba(255, 255, 255, 0.045);
-  --glass-bg-hover: rgba(255, 255, 255, 0.075);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 30px 60px -20px rgba(0, 0, 0, 0.6),
-    0 12px 24px -10px rgba(0, 0, 0, 0.4);
+/* shadcn `dark:` variants follow the site theme attribute (site default = dark). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  --accent-1: #7c5cff;
-  --accent-1-soft: #c4b5fd;
-  --accent-2: #22d3ee;
-  --accent-2-glow: rgba(34, 211, 238, 0.4);
-  --accent-3: #f472b6;
-  --accent-grad: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
-  --accent-grad-soft: linear-gradient(
-    135deg,
-    rgba(124, 92, 255, 0.18) 0%,
-    rgba(34, 211, 238, 0.18) 100%
-  );
+/* Light-mode token overrides are generated too; only element-level
+   rules that are not tokens stay in this file. */
 
-  /* Semantic accent for availability / success states (status dot, "open to work" badge). */
-  --accent-success: #22c55e;
-  --accent-success-glow: rgba(34, 197, 94, 0.5);
-
-  /* —— Typography —— */
-  --font-sans:
-    'Inter', 'PingFang SC', 'HarmonyOS Sans', 'Microsoft YaHei',
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* —— Sizes —— */
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
-
-  /* —— Hero scroll pill geometry (shared with page-layout.css) ——
-     The single source of truth for the small scroll-pill bottom gap
-     (32px from hero bottom) and height (38px). page-layout.css's
-     `.below-hero.is-lifted { translateY(-70px) }` and the JS
-     SCROLL_FADE_THRESHOLD in PageContent.tsx must stay consistent
-     with these two values. */
-  --scroll-pill-gap: 32px;
-  --scroll-pill-height: 38px;
-  /* The scrollY threshold at which the hero pill starts fading and
-     BelowHero lifts. Kept as a CSS var so it lives next to the other
-     geometry values; PageContent.tsx reads it via getComputedStyle at
-     mount (single source of truth = this :root block).
-
-     Sync note: the live runtime threshold always comes from this var.
-     SCROLL_FADE_THRESHOLD_FALLBACK in PageContent.tsx is only the
-     SSR / very-old-browser fallback for when this var is missing or
-     getComputedStyle throws — its value MUST match the default here
-     (24px). If you change this default, update the fallback too. */
-  --scroll-fade-threshold: 24px;
-}
-
-/* —— Light mode: override semantic variables + scrollbar + selection —— */
-[data-theme="light"] {
-  --bg-0: #f4f6fb;
-  --bg-1: #ffffff;
-  --ink-1: rgba(8, 12, 24, 0.94);
-  --ink-2: rgba(8, 12, 24, 0.7);
-  --ink-3: rgba(8, 12, 24, 0.48);
-  --ink-4: rgba(8, 12, 24, 0.28);
-  --line: rgba(8, 12, 24, 0.08);
-  --line-strong: rgba(8, 12, 24, 0.16);
-  /* Slightly stronger than --line-strong — used for card outlines that need to
-     stand out on a textured light background (--glass-bg + radial overlay). */
-  --line-stronger: rgba(8, 12, 24, 0.18);
-  --accent-1-soft: var(--accent-1);
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-hover: rgba(255, 255, 255, 0.86);
-  --glass-border: rgba(8, 12, 24, 0.1);
-  --glass-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 0 0 1px rgba(8, 12, 24, 0.05),
-    0 24px 48px -16px rgba(8, 12, 24, 0.14),
-    0 10px 20px -8px rgba(8, 12, 24, 0.08);
-}
 
 [data-theme="light"] body {
   background:
@@ -155,17 +83,34 @@ body {
   z-index: 1;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Sheet overlay: match the drawer backdrop the site used before the shadcn
+   migration (55% black + 4px blur). SheetContent renders the overlay itself, so
+   the only hook is its data-slot. */
+/* Preflight sets html { line-height: 1.5 }. The legacy design used the
+   browser default (`normal`) everywhere it did not set a line-height, and
+   several blocks depend on that. Pin it back so the reset stays visual-neutral. */
+@layer base {
+  html {
+    line-height: normal;
+  }
 }
 
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  cursor: pointer;
+/* Element defaults go in @layer base so Tailwind utilities can override them:
+   unlayered rules would beat every utility class (that is what made
+   `bg-white/[0.09]` on a shadcn Button compute to transparent). */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
 }
 
 ::selection {
