@@ -20,10 +20,7 @@
 
 
 [data-theme="light"] body {
-  background:
-    radial-gradient(1200px 800px at 80% -10%, rgba(124, 92, 255, 0.12), transparent 60%),
-    radial-gradient(900px 700px at -10% 110%, rgba(34, 211, 238, 0.1), transparent 60%),
-    var(--bg-0);
+  background: var(--background);
 }
 
 [data-theme="light"] ::selection {
@@ -70,11 +67,7 @@ body {
 }
 
 body {
-  /* Base dark + subtle noise, avoids large solid color areas graying out */
-  background:
-    radial-gradient(1200px 800px at 80% -10%, rgba(124, 92, 255, 0.12), transparent 60%),
-    radial-gradient(900px 700px at -10% 110%, rgba(34, 211, 238, 0.1), transparent 60%),
-    var(--bg-0);
+  background: var(--background);
 }
 
 #app {

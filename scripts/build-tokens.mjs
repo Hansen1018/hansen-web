@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // scripts/build-tokens.mjs
-// Single source of truth: tokens.json → generated CSS.
+// Source of truth: tokens.json → generated CSS.
 //
 //   node scripts/build-tokens.mjs           write the generated files
 //   node scripts/build-tokens.mjs --check    fail if a generated file is stale
 //
-// Never edit the *.generated.css files by hand: the sha256 of tokens.json is
-// embedded in the header, and --check compares it.
+// tokens.json holds shadcn/ui semantic tokens. The legacy names the older
+// components still reference (--bg-0, --ink-1, --glass-bg, --accent-1 ...) are
+// emitted as aliases, so one palette drives the whole site.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -17,130 +18,121 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOKENS = path.join(ROOT, 'tokens.json');
 const CHECK = process.argv.includes('--check');
 
-const ORDER_COLOR_DARK = [
-  'bg-0', 'bg-1', 'bg-2',
-  'ink-1', 'ink-2', 'ink-3', 'ink-4',
-  'line', 'line-strong',
-  'glass-bg', 'glass-bg-hover', 'glass-border',
-  'accent-1', 'accent-1-soft', 'accent-2', 'accent-2-glow', 'accent-3',
-  'accent-success', 'accent-success-glow',
-];
-const ORDER_COLOR_LIGHT = [
-  'bg-0', 'bg-1',
-  'ink-1', 'ink-2', 'ink-3', 'ink-4',
-  'line', 'line-strong', 'line-stronger',
-  'glass-bg', 'glass-bg-hover', 'glass-border',
-];
-const ORDER_LIGHT_EXTRA = ['accent-1-soft'];
-
 const raw = await fs.readFile(TOKENS, 'utf8');
 const tokens = JSON.parse(raw);
 const hash = crypto.createHash('sha256').update(raw).digest('hex');
 
-const decl = (name, value) => '  --' + name + ': ' + value + ';';
-const indent = (str, pad) => str.split('\n').map((l) => pad + l).join('\n');
+const SEMANTIC_ORDER = [
+  'background', 'foreground',
+  'card', 'card-foreground',
+  'popover', 'popover-foreground',
+  'primary', 'primary-foreground',
+  'secondary', 'secondary-foreground',
+  'muted', 'muted-foreground',
+  'accent', 'accent-foreground',
+  'destructive',
+  'border', 'input', 'ring',
+];
 
-function block(selector, lines) {
-  return selector + ' {\n' + lines.join('\n') + '\n}';
+const decl = (name, value) => '  --' + name + ': ' + value + ';';
+const block = (selector, lines) => selector + ' {\n' + lines.join('\n') + '\n}';
+
+function blockFor(mode) {
+  const s = tokens.shadcn[mode];
+  const out = [];
+  for (const key of SEMANTIC_ORDER) out.push(decl(key, s[key]));
+  out.push('');
+  out.push(decl('radius', tokens.radius.base));
+  out.push(decl('radius-sm', tokens.radius.sm));
+  out.push(decl('radius-md', tokens.radius.md));
+  out.push(decl('radius-lg', tokens.radius.lg));
+  out.push(decl('radius-xl', tokens.radius.xl));
+  out.push('');
+  out.push(decl('font-sans', tokens.font.sans));
+  out.push(decl('font-mono', tokens.font.mono));
+  out.push('');
+  for (const [k, v] of Object.entries(tokens.geometry)) out.push(decl(k, v));
+  out.push('');
+  out.push('  /* Legacy aliases — older components read these names. */');
+  out.push(decl('bg-0', 'var(--background)'));
+  out.push(decl('bg-1', 'var(--card)'));
+  out.push(decl('bg-2', 'var(--muted)'));
+  out.push(decl('ink-1', 'var(--foreground)'));
+  out.push(decl('ink-2', 'var(--muted-foreground)'));
+  out.push(decl('ink-3', 'var(--muted-foreground)'));
+  out.push(decl('ink-4', 'color-mix(in oklab, var(--foreground) 35%, transparent)'));
+  out.push(decl('line', 'var(--border)'));
+  out.push(decl('line-strong', 'var(--input)'));
+  out.push(decl('line-stronger', 'var(--input)'));
+  out.push(decl('glass-bg', 'var(--card)'));
+  out.push(decl('glass-bg-hover', 'var(--secondary)'));
+  out.push(decl('glass-border', 'var(--border)'));
+  out.push(decl('glass-shadow', '0 1px 2px 0 color-mix(in oklab, var(--foreground) 6%, transparent)'));
+  out.push(decl('accent-1', 'var(--primary)'));
+  out.push(decl('accent-1-soft', 'var(--muted-foreground)'));
+  out.push(decl('accent-2', 'var(--muted-foreground)'));
+  out.push(decl('accent-2-glow', 'transparent'));
+  out.push(decl('accent-3', 'var(--muted-foreground)'));
+  out.push(decl('accent-grad', 'var(--primary)'));
+  out.push(decl('accent-grad-soft', 'var(--secondary)'));
+  out.push(decl('accent-soft', 'var(--secondary)'));
+  out.push(decl('accent-success', tokens.semantic['status-online']));
+  out.push(decl('accent-success-glow', tokens.semantic['status-online-glow']));
+  return out;
 }
 
 function buildWebCss() {
-  const dark = tokens.color.dark;
-  const darkLines = [];
-  for (const key of ORDER_COLOR_DARK) {
-    if (!(key in dark)) continue;
-    darkLines.push(decl(key, dark[key]));
-  }
-  darkLines.push('');
-  darkLines.push(decl('glass-shadow', tokens.shadow.dark['glass-shadow']));
-  darkLines.push('');
-  darkLines.push(decl('accent-grad', tokens.gradient['accent-grad']));
-  darkLines.push(decl('accent-grad-soft', tokens.gradient['accent-grad-soft']));
-  darkLines.push('');
-  darkLines.push(decl('font-sans', tokens.font.sans));
-  darkLines.push(decl('font-mono', tokens.font.mono));
-  darkLines.push('');
-  for (const [k, v] of Object.entries(tokens.radius)) darkLines.push(decl('radius-' + k, v));
-  darkLines.push('');
-  for (const [k, v] of Object.entries(tokens.geometry)) darkLines.push(decl(k, v));
-
-  const light = tokens.color.light;
-  const lightLines = [];
-  for (const key of ORDER_COLOR_LIGHT) {
-    if (!(key in light)) continue;
-    lightLines.push(decl(key, light[key]));
-  }
-  lightLines.push('');
-  lightLines.push(decl('glass-shadow', tokens.shadow.light['glass-shadow']));
-  lightLines.push('');
-  lightLines.push('  /* accent-1-soft follows accent-1 in light mode */');
-  lightLines.push(decl('accent-1-soft', 'var(--accent-1)'));
-
   return [
     '/* AUTO-GENERATED by scripts/build-tokens.mjs — do not edit.',
     ' * source: tokens.json',
     ' * tokens-sha256: ' + hash,
     ' */',
     '',
-    block(':root', darkLines),
+    '/* Site default is dark; [data-theme="light"] selects the light set. */',
+    block(':root', blockFor('dark')),
     '',
-    '/* Light mode: override semantic variables. */',
-    block('[data-theme="light"]', lightLines),
+    block('[data-theme="light"]', blockFor('light')),
     '',
   ].join('\n');
 }
 
 function buildTailwindTheme() {
-  // Maps our tokens onto Tailwind v4 theme variables + shadcn semantic names,
-  // so shadcn components inherit the site palette instead of a neutral default.
-  const names = [
+  const names = SEMANTIC_ORDER.map((key) => ['--color-' + key, 'var(--' + key + ')']);
+  names.push(
+    ['--radius-sm', 'var(--radius-sm)'],
+    ['--radius-md', 'var(--radius-md)'],
+    ['--radius-lg', 'var(--radius-lg)'],
+    ['--radius-xl', 'var(--radius-xl)'],
+    ['--radius', 'var(--radius)'],
     ['--color-bg-0', 'var(--bg-0)'],
-    ['--color-bg-1', 'var(--bg-1)'],
-    ['--color-bg-2', 'var(--bg-2)'],
     ['--color-ink-1', 'var(--ink-1)'],
     ['--color-ink-2', 'var(--ink-2)'],
     ['--color-ink-3', 'var(--ink-3)'],
-    ['--color-ink-4', 'var(--ink-4)'],
     ['--color-line', 'var(--line)'],
-    ['--color-line-strong', 'var(--line-strong)'],
-    ['--color-accent-1', 'var(--accent-1)'],
-    ['--color-accent-2', 'var(--accent-2)'],
-    ['--color-accent-3', 'var(--accent-3)'],
     ['--color-glass', 'var(--glass-bg)'],
     ['--color-glass-border', 'var(--glass-border)'],
-    ['--radius-sm', tokens.radius.sm],
-    ['--radius-md', tokens.radius.md],
-    ['--radius-lg', tokens.radius.lg],
-    ['--radius-xl', tokens.radius.xl],
-    // shadcn's default radius slot
-    ['--radius', tokens.radius.md],
-    // shadcn semantic slots → site tokens
-    ['--color-background', 'var(--bg-0)'],
-    ['--color-foreground', 'var(--ink-1)'],
-    ['--color-card', 'var(--glass-bg)'],
-    ['--color-card-foreground', 'var(--ink-1)'],
-    ['--color-popover', 'var(--bg-1)'],
-    ['--color-popover-foreground', 'var(--ink-1)'],
-    ['--color-primary', 'var(--accent-1)'],
-    ['--color-primary-foreground', '#ffffff'],
-    ['--color-secondary', 'var(--glass-bg)'],
-    ['--color-secondary-foreground', 'var(--ink-1)'],
-    ['--color-muted', 'var(--glass-bg)'],
-    ['--color-muted-foreground', 'var(--ink-3)'],
-    ['--color-accent', 'var(--accent-2)'],
-    ['--color-accent-foreground', 'var(--bg-0)'],
-    ['--color-destructive', '#ef4444'],
-    ['--color-border', 'var(--line)'],
-    ['--color-input', 'var(--line-strong)'],
-    ['--color-ring', 'var(--accent-1)'],
-  ];
+  );
+  const lines = [];
+  for (const key of SEMANTIC_ORDER) lines.push('  --color-' + key + ': var(--' + key + ');');
+  lines.push('  --radius-sm: calc(var(--radius) - 4px);');
+  lines.push('  --radius-md: calc(var(--radius) - 2px);');
+  lines.push('  --radius-lg: var(--radius);');
+  lines.push('  --radius-xl: calc(var(--radius) + 4px);');
+  lines.push('  --radius: ' + tokens.radius.base + ';');
+  lines.push('  --color-bg-0: var(--bg-0);');
+  lines.push('  --color-ink-1: var(--ink-1);');
+  lines.push('  --color-ink-2: var(--ink-2);');
+  lines.push('  --color-ink-3: var(--ink-3);');
+  lines.push('  --color-line: var(--line);');
+  lines.push('  --color-glass: var(--glass-bg);');
+  lines.push('  --color-glass-border: var(--glass-border);');
   return [
     '/* AUTO-GENERATED by scripts/build-tokens.mjs — do not edit.',
-    ' * Tailwind v4 + shadcn bridge. Import AFTER tokens.generated.css.',
+    ' * Tailwind v4 + shadcn bridge. Imported after tokens.generated.css.',
     ' * tokens-sha256: ' + hash,
     ' */',
     '@theme inline {',
-    names.map(([k, v]) => '  ' + k + ': ' + v + ';').join('\n'),
+    lines.join('\n'),
     '}',
     '',
   ].join('\n');

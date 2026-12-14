@@ -18,7 +18,7 @@ const blogCfg = profile.blog  // profile.blog is always defined (BlogConfig requ
 const CARD_LIGHT =
   '[[data-theme=light]_&]:border-[var(--line-stronger)] [[data-theme=light]_&]:bg-[var(--bg-1)] [[data-theme=light]_&]:shadow-[0_1px_2px_rgba(8,12,24,0.06),0_6px_16px_-4px_rgba(8,12,24,0.08)]'
 const CARD_LIGHT_HOVER =
-  '[[data-theme=light]_&]:hover:border-[rgba(34,211,238,0.55)] [[data-theme=light]_&]:hover:bg-[var(--bg-1)] [[data-theme=light]_&]:hover:shadow-[0_1px_2px_rgba(8,12,24,0.08),0_12px_28px_-8px_rgba(8,12,24,0.14)]'
+  '[[data-theme=light]_&]:hover:bg-[var(--bg-1)] [[data-theme=light]_&]:hover:shadow-[0_1px_2px_rgba(8,12,24,0.08),0_12px_28px_-8px_rgba(8,12,24,0.14)]'
 
 /**
  * BlogSection — client-side fetches latest articles from the configured feed URL.
@@ -132,7 +132,7 @@ export default function BlogSection() {
               className={[
                 'flex flex-col gap-2 rounded-[14px] border border-[var(--glass-border)] bg-[var(--glass-bg)] p-[1.25rem_1.25rem_1rem]',
                 'transition-[transform,border-color,background] duration-200',
-                'hover:-translate-y-0.5 hover:border-[rgba(120,200,220,0.55)] hover:bg-[var(--glass-bg-hover)]',
+                'hover:border-muted-foreground/40',
                 CARD_LIGHT,
                 CARD_LIGHT_HOVER,
               ].join(' ')}

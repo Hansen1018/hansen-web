@@ -12,7 +12,7 @@ export default function ContactSection() {
           className="pointer-events-none absolute inset-0 rounded-[inherit] p-px"
           style={{
             background:
-              'linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 30%, rgba(124, 92, 255, 0.25) 100%)',
+              'var(--border)',
             maskImage: 'linear-gradient(#000 0 0), linear-gradient(#000 0 0)',
             WebkitMaskImage: 'linear-gradient(#000 0 0), linear-gradient(#000 0 0)',
             maskOrigin: 'content-box, border-box',
@@ -24,7 +24,7 @@ export default function ContactSection() {
         {/* Violet bloom (was a ::after radial glow). */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-[40%] -right-[20%] h-[120%] w-[70%] bg-[radial-gradient(circle_at_center,rgba(124,92,255,0.25),transparent_60%)] blur-[60px]"
+          className="pointer-events-none hidden"
         />
 
         <div className="relative z-[1] flex flex-col items-center gap-4 p-[clamp(40px,6vw,72px)] text-center">
@@ -34,7 +34,7 @@ export default function ContactSection() {
           <h2 className="m-0 mt-2 text-[length:clamp(32px,5vw,56px)] leading-[1.1] font-semibold tracking-[-0.03em] text-[var(--ink-1)]">
             让我们一起
             <br />
-            <span className="bg-[image:var(--accent-grad)] bg-clip-text text-transparent">做点有意思的事</span>
+            <span className="text-foreground">做点有意思的事</span>
           </h2>
           <p className="m-0 mt-1 mb-4 text-[15px] leading-[1.7] text-[var(--ink-2)]">
             无论是合作项目、机会分享，或只是想打个招呼——
@@ -47,11 +47,11 @@ export default function ContactSection() {
             variant="ghost"
             className={[
               'group h-auto gap-3 rounded-full px-7 py-4 has-[>svg]:px-7',
-              'bg-[image:var(--accent-grad)] text-base font-medium tracking-[0.01em] text-white tabular-nums no-underline leading-[normal]',
-              'shadow-[0_16px_40px_-12px_rgba(124,92,255,0.55),inset_0_1px_0_rgba(255,255,255,0.2)]',
+              'text-base font-medium tracking-[0.01em] tabular-nums no-underline leading-[normal]',
+              
               'transition-[transform,box-shadow] duration-300',
-              'hover:-translate-y-0.5 hover:bg-[image:var(--accent-grad)] hover:text-white',
-              'hover:shadow-[0_24px_50px_-14px_rgba(124,92,255,0.7),inset_0_1px_0_rgba(255,255,255,0.25)]',
+              
+              
               '[&_svg]:size-[18px]!',
             ].join(' ')}
           >
@@ -77,11 +77,11 @@ export default function ContactSection() {
                     asChild
                     variant="ghost"
                     className={[
-                      'h-auto gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] px-3.5 py-2',
+                      'h-auto gap-2 rounded-full border border-border bg-transparent px-3.5 py-2',
                       'text-[13px] leading-[normal] font-normal text-[var(--ink-2)] no-underline has-[>svg]:px-3.5',
-                      'transition-[background,border-color,color,transform] duration-300',
-                      'hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:bg-[var(--glass-bg-hover)] hover:text-[var(--ink-1)]',
-                      '[[data-theme=light]_&]:border-[var(--line-stronger)] [[data-theme=light]_&]:bg-[var(--bg-1)]',
+                      'transition-colors duration-200',
+                      'hover:border-muted-foreground/40 hover:text-foreground',
+                      
                       '[&_svg]:size-[18px]!',
                     ].join(' ')}
                   >
