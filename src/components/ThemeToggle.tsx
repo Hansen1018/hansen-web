@@ -63,19 +63,16 @@ export default function ThemeToggle() {
       title={label}
       aria-disabled={!mounted}
       className={[
-        // geometry + glass surface, matching the previous .theme-toggle rules 1:1
+        // geometry kept; surface comes from shadcn tokens
         'fixed top-[18px] right-[18px] z-50 size-10 rounded-full',
-        'border border-white/18 bg-white/[0.09] text-white/[0.82]',
-        'shadow-[var(--glass-shadow)] backdrop-blur-[24px] backdrop-saturate-[1.4]',
+        'border border-border bg-background/80 text-foreground/80',
+        'shadow-[var(--glass-shadow)] backdrop-blur-[24px]',
         'transition-[color,background,border-color,transform] duration-200',
-        'hover:bg-white/[0.14] hover:text-white hover:border-white/[0.28] hover:scale-[1.06]',
+        'hover:bg-accent hover:text-accent-foreground hover:border-ring hover:scale-[1.06]',
         'active:scale-[0.94]',
         'aria-disabled:cursor-default',
         // ≤720px: nudged left so it clears the mobile menu button
         'max-[720px]:top-[14px] max-[720px]:right-16 max-[720px]:size-9',
-        // light theme
-        '[[data-theme=light]_&]:bg-white/[0.78] [[data-theme=light]_&]:border-[rgba(8,12,24,0.14)] [[data-theme=light]_&]:text-[rgba(8,12,24,0.78)]',
-        '[[data-theme=light]_&]:hover:bg-white/[0.92] [[data-theme=light]_&]:hover:text-[rgba(8,12,24,0.94)] [[data-theme=light]_&]:hover:border-[rgba(8,12,24,0.24)]',
       ].join(' ')}
     >
       <span aria-hidden="true" suppressHydrationWarning className="inline-flex items-center justify-center text-inherit">

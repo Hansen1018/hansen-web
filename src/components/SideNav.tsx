@@ -51,9 +51,8 @@ export default function SideNav({ active, onJump }: SideNavProps) {
                   aria-hidden="true"
                   className={[
                     'pointer-events-none absolute top-1/2 right-[calc(100%+12px)] whitespace-nowrap rounded-[6px] border px-2.5 py-1 leading-[normal]',
-                    'font-mono text-xs tracking-[0.06em] text-[var(--ink-1)]',
-                    'border-[var(--line)] bg-[rgba(20,22,30,0.85)] backdrop-blur-[12px]',
-                    '[[data-theme=light]_&]:border-[var(--line-stronger)] [[data-theme=light]_&]:bg-white/[0.92]',
+                    'font-mono text-xs tracking-[0.06em]',
+                    'border-border bg-popover text-popover-foreground shadow-sm',
                     'transition-[opacity,transform] duration-200',
                     isActive
                       ? 'opacity-100 -translate-x-0 -translate-y-1/2'

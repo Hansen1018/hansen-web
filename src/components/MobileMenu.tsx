@@ -52,15 +52,14 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
       <SheetContent
         side="right"
         showCloseButton={false}
-        overlayClassName="bg-black/55 backdrop-blur-[4px] transition-opacity duration-250"
+        overlayClassName="bg-black/50 transition-opacity duration-250"
         data-testid="mobile-menu-drawer"
         aria-label="主导航"
         className={[
           // geometry
-          'w-[min(260px,72vw)] max-w-[min(260px,72vw)] gap-0 border-l border-[var(--glass-border)]',
+          'w-[min(260px,72vw)] max-w-[min(260px,72vw)] gap-0 border-l border-border',
           'pt-[72px] px-4 pb-6',
-          'bg-[rgba(14,16,22,0.92)] shadow-[-12px_0_40px_rgba(0,0,0,0.5)]',
-          'backdrop-blur-[24px] backdrop-saturate-[1.6]',
+          'bg-background text-foreground shadow-lg',
           'overflow-y-auto overscroll-contain',
           // slide instead of shadcn's default enter/exit keyframes
           'animate-none data-[state=open]:animate-none data-[state=closed]:animate-none',
@@ -104,12 +103,9 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
                     'flex w-full items-center gap-3.5 rounded-[var(--radius-sm)] border-0 px-3.5 py-3 text-left',
                     'font-mono text-sm tracking-[0.06em] cursor-pointer',
                     'transition-[color,background] duration-200',
-                    // The drawer surface is a fixed dark glass (rgba(14,16,22,.92))
-                    // in BOTH themes, so its labels are fixed light-tinted too —
-                    // theme tokens would turn them dark-on-dark in light mode.
-                    isActive ? 'bg-transparent text-white/[0.96]' : 'bg-transparent text-white/[0.48]',
-                    'hover:bg-white/[0.06] hover:text-white/[0.96]',
-                    'focus-visible:bg-white/[0.06] focus-visible:text-white/[0.96] focus-visible:outline-none',
+                    isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground',
+                    'hover:bg-accent hover:text-accent-foreground',
+                    'focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:outline-none',
                   ].join(' ')}
                 >
                   <span
