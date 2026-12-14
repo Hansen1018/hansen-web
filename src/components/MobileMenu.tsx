@@ -104,14 +104,12 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
                     'flex w-full items-center gap-3.5 rounded-[var(--radius-sm)] border-0 px-3.5 py-3 text-left',
                     'font-mono text-sm tracking-[0.06em] cursor-pointer',
                     'transition-[color,background] duration-200',
-                    isActive
-                      ? 'bg-transparent text-[var(--ink-1)]'
-                      // The drawer keeps its dark surface in both themes, so the
-                      // label must stay light in light mode too (the old light-mode
-                      // override painted ink-2 on it: ~1.1:1, invisible).
-                      : 'bg-transparent text-[var(--ink-3)]',
-                    'hover:text-[var(--ink-1)] hover:bg-[var(--glass-bg)]',
-                    'focus-visible:text-[var(--ink-1)] focus-visible:bg-[var(--glass-bg)] focus-visible:outline-none',
+                    // The drawer surface is a fixed dark glass (rgba(14,16,22,.92))
+                    // in BOTH themes, so its labels are fixed light-tinted too —
+                    // theme tokens would turn them dark-on-dark in light mode.
+                    isActive ? 'bg-transparent text-white/[0.96]' : 'bg-transparent text-white/[0.48]',
+                    'hover:bg-white/[0.06] hover:text-white/[0.96]',
+                    'focus-visible:bg-white/[0.06] focus-visible:text-white/[0.96] focus-visible:outline-none',
                   ].join(' ')}
                 >
                   <span
