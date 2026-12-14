@@ -106,7 +106,10 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
                     'transition-[color,background] duration-200',
                     isActive
                       ? 'bg-transparent text-[var(--ink-1)]'
-                      : 'bg-transparent text-[var(--ink-3)] [[data-theme=light]_&]:text-[var(--ink-2)]',
+                      // The drawer keeps its dark surface in both themes, so the
+                      // label must stay light in light mode too (the old light-mode
+                      // override painted ink-2 on it: ~1.1:1, invisible).
+                      : 'bg-transparent text-[var(--ink-3)]',
                     'hover:text-[var(--ink-1)] hover:bg-[var(--glass-bg)]',
                     'focus-visible:text-[var(--ink-1)] focus-visible:bg-[var(--glass-bg)] focus-visible:outline-none',
                   ].join(' ')}
