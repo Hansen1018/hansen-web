@@ -41,7 +41,7 @@ describe('BlogSection feed deduplication', () => {
     render(<BlogSection />)
 
     expect(await screen.findByText('已加载 3 篇文章')).toBeInTheDocument()
-    const cards = document.querySelectorAll<HTMLElement>('.blog-card')
+    const cards = document.querySelectorAll<HTMLElement>('[data-slot="blog-card"]')
     expect(cards).toHaveLength(3)
     expect(within(cards[0]!).getByRole('link')).toHaveTextContent('First article')
     expect(within(cards[1]!).getByRole('link')).toHaveTextContent('Second article')
