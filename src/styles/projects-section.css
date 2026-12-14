@@ -25,7 +25,7 @@
   border: 1px solid var(--line-stronger);
 }
 
-.grid {
+.projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
@@ -223,7 +223,7 @@
 }
 
 @media (max-width: 720px) {
-  .grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
   .card--feature { grid-column: span 1; }
   .card--feature .card__thumb { aspect-ratio: 16 / 9; }
   .card--feature .card__title { font-size: 20px; }

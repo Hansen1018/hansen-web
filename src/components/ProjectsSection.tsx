@@ -42,7 +42,7 @@ export default function ProjectsSection() {
 
   return (
     <SectionShell id="projects" index="02" eyebrow="Selected Work" title="精选项目">
-      <div className="grid">
+      <div className="projects-grid">
         {list.map((p) => {
           const showLogo = p.logo && !failedLogos.has(p.logo)
           return (
