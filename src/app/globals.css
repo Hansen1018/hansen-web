@@ -6,6 +6,9 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "tw-animate-css";
+/* Motion keyframes + animate-* theme entries must live in the same Tailwind
+   compile unit as the utilities that reference them. */
+@import "../styles/motion.css";
 /* Generated from tokens.json — do not edit. */
 @import "../styles/tokens.generated.css";
 @import "../styles/tailwind-theme.generated.css";

@@ -25,7 +25,7 @@ describe('HeroSection reduced-motion behavior', () => {
     vi.useFakeTimers()
     const { matchMedia } = mockReducedMotion(true)
     const { container } = render(<HeroSection />)
-    const name = container.querySelector('.hero__name-text')
+    const name = container.querySelector('[data-slot="hero-name-text"]')
 
     expect(matchMedia).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)')
     expect(name).toHaveTextContent('Hansen.')
@@ -38,7 +38,7 @@ describe('HeroSection reduced-motion behavior', () => {
     vi.useFakeTimers()
     mockReducedMotion(false)
     const { container } = render(<HeroSection />)
-    const name = container.querySelector('.hero__name-text')
+    const name = container.querySelector('[data-slot="hero-name-text"]')
 
     expect(name).toHaveTextContent('H.')
     expect(name).not.toHaveTextContent('Hansen.')
@@ -51,7 +51,7 @@ describe('HeroSection reduced-motion behavior', () => {
     vi.useFakeTimers()
     const { mediaQuery } = mockReducedMotion(false)
     const { container, unmount } = render(<HeroSection />)
-    const name = container.querySelector('.hero__name-text')
+    const name = container.querySelector('[data-slot="hero-name-text"]')
     const listener = mediaQuery.addEventListener.mock.calls[0]?.[1] as
       | ((event: MediaQueryListEvent) => void)
       | undefined
