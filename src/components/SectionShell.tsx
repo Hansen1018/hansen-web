@@ -71,17 +71,17 @@ export default function SectionShell({ id, index, eyebrow, title, children }: Se
     >
       <header className="mb-12 grid grid-cols-[auto_1fr_auto] items-baseline gap-[18px] pb-1 max-[640px]:grid-cols-[auto_1fr] max-[640px]:gap-3">
         <div className="flex items-baseline gap-3 font-mono text-xs leading-[normal] tracking-[0.18em] text-[var(--ink-3)] uppercase">
-          <span className="font-medium text-[var(--accent-2)] [[data-theme=light]_&]:font-semibold [[data-theme=light]_&]:[text-shadow:0_0_14px_var(--accent-2-glow)]">
+          <span className="font-medium text-muted-foreground">
             {index}
           </span>
           <span className="text-[var(--ink-3)] [[data-theme=light]_&]:text-[var(--ink-2)]">{eyebrow}</span>
         </div>
-        <h2 className="m-0 pb-1 text-[length:clamp(28px,4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em] whitespace-nowrap bg-[linear-gradient(180deg,var(--ink-1)_0%,var(--ink-2)_100%)] bg-clip-text text-transparent">
+        <h2 className="m-0 pb-1 text-[length:clamp(28px,4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em] whitespace-nowrap text-foreground">
           {title}
         </h2>
         <span
           aria-hidden="true"
-          className="h-px w-[clamp(60px,12vw,140px)] self-end bg-[linear-gradient(90deg,var(--line-strong),transparent)] max-[640px]:hidden"
+          className="h-px w-[clamp(60px,12vw,140px)] self-end bg-border max-[640px]:hidden"
         />
       </header>
       <div>{children}</div>

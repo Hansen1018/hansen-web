@@ -3,31 +3,20 @@
 import { useEffect, useRef, useState } from 'react'
 import SectionShell from './SectionShell'
 import { profile } from '@/data/profile'
+import { Card, CardDescription, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
 
 interface BlogPost {
   date: string
   title: string
   url: string
   description: string
-  content?: string  // markdown full text returned by hugo index.json, currently not consumed, kept for typing
+  content?: string
   tags?: string[]
 }
 
-const blogCfg = profile.blog  // profile.blog is always defined (BlogConfig required field)
+const blogCfg = profile.blog
 
-const CARD_LIGHT =
-  '[[data-theme=light]_&]:border-[var(--line-stronger)] [[data-theme=light]_&]:bg-[var(--bg-1)] [[data-theme=light]_&]:shadow-[0_1px_2px_rgba(8,12,24,0.06),0_6px_16px_-4px_rgba(8,12,24,0.08)]'
-const CARD_LIGHT_HOVER =
-  '[[data-theme=light]_&]:hover:border-[rgba(34,211,238,0.55)] [[data-theme=light]_&]:hover:bg-[var(--bg-1)] [[data-theme=light]_&]:hover:shadow-[0_1px_2px_rgba(8,12,24,0.08),0_12px_28px_-8px_rgba(8,12,24,0.14)]'
-
-/**
- * BlogSection — client-side fetches latest articles from the configured feed URL.
- * - Single in-flight AbortController ref prevents overlapping fetches from racing
- *   (visibilitychange + setInterval would otherwise cancel each other via the
- *   outer effect's AbortController, but the newer one wins).
- * - Loading/error/empty states are wrapped in role="status" aria-live="polite"
- *   so screen readers announce the transition.
- */
 export default function BlogSection() {
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
@@ -36,7 +25,6 @@ export default function BlogSection() {
 
   useEffect(() => {
     async function load() {
-      // Cancel any in-flight request before starting a new one.
       inFlightRef.current?.abort()
       const ctrl = new AbortController()
       inFlightRef.current = ctrl
@@ -50,8 +38,6 @@ export default function BlogSection() {
         const all = await res.json()
         if (!ctrl.signal.aborted) {
           const arr = Array.isArray(all) ? all : []
-          // Dedupe by URL — Hugo index.json occasionally surfaces duplicates
-          // when a post is listed under multiple sections.
           const seen = new Set<string>()
           const unique = arr.filter((p: BlogPost) => {
             if (!p.url) return true
@@ -72,7 +58,6 @@ export default function BlogSection() {
     }
 
     load()
-    // 5-minute polling + immediate fetch when tab becomes visible again: new articles don't require reload
     const REFRESH_INTERVAL_MS = 5 * 60 * 1000
     const interval = setInterval(load, REFRESH_INTERVAL_MS)
     const onVisibility = () => {
@@ -86,7 +71,6 @@ export default function BlogSection() {
     }
   }, [])
 
-  // Chinese long format: 2026-08-16 → 2026年8月16日
   const formatDate = (d: string) => {
     const dt = new Date(d)
     if (isNaN(dt.getTime())) return d
@@ -102,22 +86,17 @@ export default function BlogSection() {
       </p>
       {loading ? (
         <div className={gridClass}>
-          <p className="py-4 text-sm leading-[normal] text-[var(--ink-3)]">加载中…</p>
+          <p className="py-4 text-sm leading-[normal] text-muted-foreground">加载中…</p>
         </div>
       ) : error ? (
         <div className={gridClass}>
-          <p className="py-4 text-sm leading-[normal] text-[var(--ink-3)]">博客最新文章暂时无法索取，等会再试。</p>
+          <p className="py-4 text-sm leading-[normal] text-muted-foreground">博客最新文章暂时无法索取，等会再试。</p>
         </div>
       ) : posts.length === 0 ? (
         <div className={gridClass}>
-          <p className="py-4 text-sm leading-[normal] text-[var(--ink-3)]">
+          <p className="py-4 text-sm leading-[normal] text-muted-foreground">
             还没有文章，先去{' '}
-            <a
-              href={blogCfg.moreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[rgb(120,220,235)] no-underline [[data-theme=light]_&]:text-[var(--accent-2)] [[data-theme=light]_&]:[text-shadow:0_0_10px_var(--accent-2-glow)]"
-            >
+            <a href={blogCfg.moreUrl} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">
               blog.hansendong.top
             </a>{' '}
             看看。
@@ -126,44 +105,35 @@ export default function BlogSection() {
       ) : (
         <div className={gridClass}>
           {posts.map((p, i) => (
-            <article
-              data-slot="blog-card"
+            <Card
               key={p.url || `blog-${i}`}
-              className={[
-                'flex flex-col gap-2 rounded-[14px] border border-[var(--glass-border)] bg-[var(--glass-bg)] p-[1.25rem_1.25rem_1rem]',
-                'transition-[transform,border-color,background] duration-200',
-                'hover:-translate-y-0.5 hover:border-[rgba(120,200,220,0.55)] hover:bg-[var(--glass-bg-hover)]',
-                CARD_LIGHT,
-                CARD_LIGHT_HOVER,
-              ].join(' ')}
+              data-slot="blog-card"
+              className="gap-3 p-5 transition-colors duration-200 hover:border-muted-foreground/40"
             >
-              <div className="text-xs leading-[normal] tracking-[0.04em] text-[var(--ink-3)] uppercase">
+              <div className="font-mono text-xs leading-[normal] tracking-[0.04em] text-muted-foreground uppercase">
                 {formatDate(p.date)}
               </div>
-              <h3 className="m-0 text-[17px] leading-[1.4] font-semibold">
+              <CardTitle className="text-[17px] leading-[1.4]">
                 <a
                   href={`${blogCfg.base}${p.url || '#'}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-inherit no-underline hover:text-[rgb(120,220,235)]"
+                  className="text-inherit no-underline hover:underline hover:underline-offset-4"
                 >
                   {p.title}
                 </a>
-              </h3>
-              <p className="m-0 line-clamp-3 text-sm leading-[1.55] text-[var(--ink-2)]">{p.description}</p>
+              </CardTitle>
+              <CardDescription className="line-clamp-3 text-sm leading-[1.55]">{p.description}</CardDescription>
               {p.tags && p.tags.length > 0 && (
-                <div className="mt-auto flex flex-wrap gap-[0.35rem] pt-2">
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
                   {p.tags.slice(0, 3).map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg)] px-2 py-[2px] text-[11px] leading-[normal] text-[var(--ink-2)]"
-                    >
+                    <Badge key={t} variant="outline" className="font-mono text-[11px] font-normal text-muted-foreground">
                       {t}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
               )}
-            </article>
+            </Card>
           ))}
         </div>
       )}
@@ -172,7 +142,7 @@ export default function BlogSection() {
         href={blogCfg.moreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 block text-right text-sm text-[rgb(120,220,235)] no-underline hover:underline [[data-theme=light]_&]:text-[var(--accent-2)] [[data-theme=light]_&]:[text-shadow:0_0_10px_var(--accent-2-glow)]"
+        className="mt-2 block text-right text-sm text-foreground no-underline hover:underline hover:underline-offset-4"
       >
         查看博客 →
       </a>

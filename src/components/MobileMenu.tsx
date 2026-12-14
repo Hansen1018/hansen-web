@@ -117,7 +117,7 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
                     className={[
                       'size-2 shrink-0 rounded-full bg-current transition-[transform,background,box-shadow] duration-300',
                       isActive
-                        ? 'scale-[1.35] bg-[image:var(--accent-grad)] shadow-[0_0_0_3px_rgba(124,92,255,0.18),0_0_14px_rgba(124,92,255,0.45)]'
+                        ? 'scale-[1.35] bg-primary'
                         : '',
                     ].join(' ')}
                   />

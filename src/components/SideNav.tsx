@@ -17,7 +17,7 @@ interface SideNavProps {
 export default function SideNav({ active, onJump }: SideNavProps) {
   return (
     <nav data-testid="side-nav" className="fixed top-1/2 right-[clamp(20px,3vw,40px)] z-50 -translate-y-1/2 max-[900px]:hidden" aria-label="主导航">
-      <ul className="m-0 flex list-none flex-col gap-1.5 rounded-full border border-[var(--line)] bg-white/[0.035] px-2.5 py-3.5 shadow-[var(--glass-shadow)] backdrop-blur-[20px] backdrop-saturate-[1.4]">
+      <ul className="m-0 flex list-none flex-col gap-1.5 rounded-full border border-border bg-card px-2.5 py-3.5">
         {navSections.map((s) => {
           const isActive = active === s.id
           return (
@@ -43,7 +43,7 @@ export default function SideNav({ active, onJump }: SideNavProps) {
                   className={[
                     'absolute top-1/2 left-1/2 block -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,background,box-shadow,transform] duration-300',
                     isActive
-                      ? 'size-2.5 bg-[image:var(--accent-grad)] shadow-[0_0_0_3px_rgba(124,92,255,0.18),0_0_16px_rgba(124,92,255,0.5)] [[data-theme=light]_&]:shadow-[0_0_0_3px_rgba(124,92,255,0.22),0_0_10px_rgba(124,92,255,0.45),0_0_22px_rgba(34,211,238,0.6)]'
+                      ? 'size-2.5 bg-primary'
                       : 'size-1.5 bg-current group-hover:scale-[1.4]',
                   ].join(' ')}
                 />
