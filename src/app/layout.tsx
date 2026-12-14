@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import '../styles/background-layer.css'
 import '../styles/hero-section.css'
-import '../styles/side-hustle-section.css'
 import '../styles/page-layout.css'
 import '../styles/utilities.css'
 
