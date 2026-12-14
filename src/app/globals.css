@@ -81,6 +81,9 @@ body {
   z-index: 1;
 }
 
+/* Sheet overlay: match the drawer backdrop the site used before the shadcn
+   migration (55% black + 4px blur). SheetContent renders the overlay itself, so
+   the only hook is its data-slot. */
 /* Element defaults go in @layer base so Tailwind utilities can override them:
    unlayered rules would beat every utility class (that is what made
    `bg-white/[0.09]` on a shadcn Button compute to transparent). */
