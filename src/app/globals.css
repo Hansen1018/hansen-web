@@ -20,7 +20,7 @@
 
 
 [data-theme="light"] body {
-  background: var(--background);
+  background: var(--muted);
 }
 
 *,
