@@ -1,8 +1,7 @@
 @layer theme, base, components, utilities;
-/* Tailwind v4: theme + utilities only for now. Preflight is deliberately
-   NOT imported yet — it resets heading sizes/weights that the legacy CSS
-   relies on. It gets enabled in the final migration step, once every
-   component styles its own typography. */
+/* Tailwind v4, full stack: preflight + theme + utilities. Every component
+   carries its own typography, so the preflight reset is safe now. */
+@import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "tw-animate-css";
@@ -87,6 +86,15 @@ body {
 /* Sheet overlay: match the drawer backdrop the site used before the shadcn
    migration (55% black + 4px blur). SheetContent renders the overlay itself, so
    the only hook is its data-slot. */
+/* Preflight sets html { line-height: 1.5 }. The legacy design used the
+   browser default (`normal`) everywhere it did not set a line-height, and
+   several blocks depend on that. Pin it back so the reset stays visual-neutral. */
+@layer base {
+  html {
+    line-height: normal;
+  }
+}
+
 /* Element defaults go in @layer base so Tailwind utilities can override them:
    unlayered rules would beat every utility class (that is what made
    `bg-white/[0.09]` on a shadcn Button compute to transparent). */
