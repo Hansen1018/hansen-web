@@ -13,7 +13,9 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "check:tokens": "node scripts/build-tokens.mjs --check"
   },
   "dependencies": {
     "next": "^16.5.0",

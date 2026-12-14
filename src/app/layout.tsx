@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import '../styles/tokens.generated.css'
 import './globals.css'
 import '../styles/background-layer.css'
 import '../styles/side-nav.css'

@@ -1,95 +1,9 @@
-:root {
-  /* —— Colors —— */
-  --bg-0: #0a0c12;
-  --bg-1: #0f121a;
-  --ink-1: rgba(255, 255, 255, 0.96);
-  --ink-2: rgba(255, 255, 255, 0.72);
-  --ink-3: rgba(255, 255, 255, 0.48);
-  --ink-4: rgba(255, 255, 255, 0.28);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+/* Design tokens live in tokens.generated.css (generated from tokens.json).
+   Imported ahead of this file in app/layout.tsx; do not redeclare them here. */
 
-  --glass-bg: rgba(255, 255, 255, 0.045);
-  --glass-bg-hover: rgba(255, 255, 255, 0.075);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 30px 60px -20px rgba(0, 0, 0, 0.6),
-    0 12px 24px -10px rgba(0, 0, 0, 0.4);
+/* Light-mode token overrides are generated too; only element-level
+   rules that are not tokens stay in this file. */
 
-  --accent-1: #7c5cff;
-  --accent-1-soft: #c4b5fd;
-  --accent-2: #22d3ee;
-  --accent-2-glow: rgba(34, 211, 238, 0.4);
-  --accent-3: #f472b6;
-  --accent-grad: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
-  --accent-grad-soft: linear-gradient(
-    135deg,
-    rgba(124, 92, 255, 0.18) 0%,
-    rgba(34, 211, 238, 0.18) 100%
-  );
-
-  /* Semantic accent for availability / success states (status dot, "open to work" badge). */
-  --accent-success: #22c55e;
-  --accent-success-glow: rgba(34, 197, 94, 0.5);
-
-  /* —— Typography —— */
-  --font-sans:
-    'Inter', 'PingFang SC', 'HarmonyOS Sans', 'Microsoft YaHei',
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* —— Sizes —— */
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
-
-  /* —— Hero scroll pill geometry (shared with page-layout.css) ——
-     The single source of truth for the small scroll-pill bottom gap
-     (32px from hero bottom) and height (38px). page-layout.css's
-     `.below-hero.is-lifted { translateY(-70px) }` and the JS
-     SCROLL_FADE_THRESHOLD in PageContent.tsx must stay consistent
-     with these two values. */
-  --scroll-pill-gap: 32px;
-  --scroll-pill-height: 38px;
-  /* The scrollY threshold at which the hero pill starts fading and
-     BelowHero lifts. Kept as a CSS var so it lives next to the other
-     geometry values; PageContent.tsx reads it via getComputedStyle at
-     mount (single source of truth = this :root block).
-
-     Sync note: the live runtime threshold always comes from this var.
-     SCROLL_FADE_THRESHOLD_FALLBACK in PageContent.tsx is only the
-     SSR / very-old-browser fallback for when this var is missing or
-     getComputedStyle throws — its value MUST match the default here
-     (24px). If you change this default, update the fallback too. */
-  --scroll-fade-threshold: 24px;
-}
-
-/* —— Light mode: override semantic variables + scrollbar + selection —— */
-[data-theme="light"] {
-  --bg-0: #f4f6fb;
-  --bg-1: #ffffff;
-  --ink-1: rgba(8, 12, 24, 0.94);
-  --ink-2: rgba(8, 12, 24, 0.7);
-  --ink-3: rgba(8, 12, 24, 0.48);
-  --ink-4: rgba(8, 12, 24, 0.28);
-  --line: rgba(8, 12, 24, 0.08);
-  --line-strong: rgba(8, 12, 24, 0.16);
-  /* Slightly stronger than --line-strong — used for card outlines that need to
-     stand out on a textured light background (--glass-bg + radial overlay). */
-  --line-stronger: rgba(8, 12, 24, 0.18);
-  --accent-1-soft: var(--accent-1);
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-hover: rgba(255, 255, 255, 0.86);
-  --glass-border: rgba(8, 12, 24, 0.1);
-  --glass-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 0 0 1px rgba(8, 12, 24, 0.05),
-    0 24px 48px -16px rgba(8, 12, 24, 0.14),
-    0 10px 20px -8px rgba(8, 12, 24, 0.08);
-}
 
 [data-theme="light"] body {
   background:
