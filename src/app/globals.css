@@ -1,5 +1,15 @@
-/* Design tokens live in tokens.generated.css (generated from tokens.json).
-   Imported ahead of this file in app/layout.tsx; do not redeclare them here. */
+/* Tailwind v4: theme + utilities only for now. Preflight is deliberately
+   NOT imported yet — it resets heading sizes/weights that the legacy CSS
+   relies on. It gets enabled in the final migration step, once every
+   component styles its own typography. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* Generated from tokens.json — do not edit. */
+@import "../styles/tokens.generated.css";
+@import "../styles/tailwind-theme.generated.css";
+
+/* shadcn `dark:` variants follow the site theme attribute (site default = dark). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* Light-mode token overrides are generated too; only element-level
    rules that are not tokens stay in this file. */

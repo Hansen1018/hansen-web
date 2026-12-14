@@ -108,10 +108,12 @@ function buildTailwindTheme() {
     ['--color-accent-3', 'var(--accent-3)'],
     ['--color-glass', 'var(--glass-bg)'],
     ['--color-glass-border', 'var(--glass-border)'],
-    ['--radius-sm', 'var(--radius-sm)'],
-    ['--radius-md', 'var(--radius-md)'],
-    ['--radius-lg', 'var(--radius-lg)'],
-    ['--radius-xl', 'var(--radius-xl)'],
+    ['--radius-sm', tokens.radius.sm],
+    ['--radius-md', tokens.radius.md],
+    ['--radius-lg', tokens.radius.lg],
+    ['--radius-xl', tokens.radius.xl],
+    // shadcn's default radius slot
+    ['--radius', tokens.radius.md],
     // shadcn semantic slots → site tokens
     ['--color-background', 'var(--bg-0)'],
     ['--color-foreground', 'var(--ink-1)'],
