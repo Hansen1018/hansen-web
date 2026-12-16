@@ -14,5 +14,6 @@ export const profileTimeline = [
   { year: '2015 — 2024',   title: '个人 SOHO', org: '美国电竞客制化键盘、鼠标垫经销', desc: '从美国渠道引进客制化键盘与电竞鼠标垫，在家办公做分销零售，一做就是十年。' },
   { year: '2026 · 01',     title: 'Fork · nofx', org: 'GitHub', desc: '提交 commit 到开源 AI 交易操作系统，加入社区。' },
   { year: '2026 · 01 — 至今', title: 'Vibe Coding 工程师', org: '自我定位', desc: '让 AI 写代码，我负责 vibe、验收和较真——完美主义依然在线。' },
-  { year: '2026 · 08 — 至今', title: 'Hugo 主题 Lumenveil', org: 'Hugo · 开源 GPL-3.0', desc: '从零设计并开发 Hugo 博客主题 Lumenveil，主打玻璃质感 + 极光背景 + 长文阅读体验。' }
+  { year: '2026 · 08 — 至今', title: 'Hugo 主题 Lumenveil', org: 'Hugo · 开源 GPL-3.0', desc: '从零设计并开发 Hugo 博客主题 Lumenveil，主打玻璃质感 + 极光背景 + 长文阅读体验。' },
+  { year: '2026 · 12 — 至今', title: 'Hugo 主题 Quire', org: 'Hugo · 开源 GPL-3.0', desc: '主题重做为 Quire：shadcn UI 组件库、浅色/深色，重做归档页与娱乐页。' }
 ]
