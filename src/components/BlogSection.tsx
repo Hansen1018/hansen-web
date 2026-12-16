@@ -108,7 +108,7 @@ export default function BlogSection() {
             <Card
               key={p.url || `blog-${i}`}
               data-slot="blog-card"
-              className="gap-3 p-5 transition-colors duration-200 hover:border-muted-foreground/40"
+              className="gap-3 p-5 transition-colors duration-200 hover:ring-muted-foreground/40"
             >
               <div className="font-mono text-xs leading-[normal] tracking-[0.04em] text-muted-foreground uppercase">
                 {formatDate(p.date)}

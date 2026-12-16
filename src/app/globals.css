@@ -103,10 +103,10 @@ body {
   }
 }
 
-/* Official shadcn selection: inverted foreground/background. */
+/* Luma selection tokens. */
 ::selection {
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--selection);
+  color: var(--selection-foreground);
 }
 
 /* Scrollbar */

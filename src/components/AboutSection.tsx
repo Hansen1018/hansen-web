@@ -16,7 +16,7 @@ export default function AboutSection() {
           ))}
         </div>
 
-        <ul className="m-0 grid list-none auto-rows-fr grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border p-0">
+        <ul className="m-0 grid list-none auto-rows-fr grid-cols-2 gap-px overflow-hidden rounded-4xl border border-border bg-border p-0">
           {profile.about.highlights.map((h, i) => (
             <li
               key={i}

@@ -7,9 +7,9 @@ export default function TimelineSection() {
   return (
     <SectionShell id="timeline" index="05" eyebrow="Journey" title="经历">
       {profile.timeline.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border p-12 text-center text-sm leading-[normal] text-muted-foreground">
+        <div className="rounded-4xl border border-dashed border-border p-12 text-center text-sm leading-[normal] text-muted-foreground">
           暂无经历。请到{' '}
-          <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-xs leading-[normal] text-foreground">
+          <code className="rounded-lg bg-muted px-1.5 py-0.5 font-mono text-xs leading-[normal] text-foreground">
             src/data/profile/timeline.ts
           </code>{' '}
           的 <code>profileTimeline</code> 数组添加。
@@ -22,7 +22,7 @@ export default function TimelineSection() {
                 aria-hidden="true"
                 className="absolute top-6 -left-[27px] size-2.5 rounded-full border-2 border-background bg-muted-foreground"
               />
-              <Card className="gap-2 py-4 transition-colors duration-200 hover:border-muted-foreground/40">
+              <Card className="gap-2 py-4 transition-colors duration-200 hover:ring-muted-foreground/40">
                 <CardHeader className="gap-2 px-5">
                   <div className="flex items-baseline gap-2">
                     <Badge variant="secondary" className="font-mono text-[11px] font-normal">

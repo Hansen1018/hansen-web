@@ -16,9 +16,9 @@ export default function ProjectsSection() {
   if (profile.projects.length === 0) {
     return (
       <SectionShell id="projects" index="02" eyebrow="Selected Work" title="精选项目">
-        <div className="rounded-lg border border-dashed border-border p-12 text-center text-sm leading-[normal] text-muted-foreground">
+        <div className="rounded-4xl border border-dashed border-border p-12 text-center text-sm leading-[normal] text-muted-foreground">
           暂无项目。请到{' '}
-          <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-xs leading-[normal] text-foreground">
+          <code className="rounded-lg bg-muted px-1.5 py-0.5 font-mono text-xs leading-[normal] text-foreground">
             src/data/profile/projects.ts
           </code>{' '}
           的 <code>projects</code> 数组添加。
@@ -46,7 +46,7 @@ export default function ProjectsSection() {
               key={p.title}
               className={[
                 'group relative gap-0 overflow-hidden p-0 transition-colors duration-200',
-                'hover:border-muted-foreground/40',
+                'hover:ring-muted-foreground/40',
                 p.featured ? 'col-span-2 max-[720px]:col-span-1' : '',
               ].join(' ')}
             >
@@ -70,7 +70,7 @@ export default function ProjectsSection() {
                       className={
                         p.logoFit === 'cover'
                           ? 'absolute inset-0 z-[1] block h-full w-full rounded-none bg-transparent object-cover object-top'
-                          : 'relative z-[1] h-[82%] w-auto max-h-[280px] max-w-[90%] rounded-md bg-background p-2.5 object-contain'
+                          : 'relative z-[1] h-[82%] w-auto max-h-[280px] max-w-[90%] rounded-3xl bg-background p-2.5 object-contain'
                       }
                       loading="lazy"
                       onError={() => p.logo && markFailed(p.logo)}

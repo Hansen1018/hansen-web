@@ -8,9 +8,9 @@ export default function SideHustleSection() {
   if (profile.sideHustles.length === 0) {
     return (
       <SectionShell id="side" index="06" eyebrow="Side Hustle" title="副业">
-        <div className="rounded-lg border border-dashed border-border p-12 text-center text-sm leading-[normal] text-muted-foreground">
+        <div className="rounded-4xl border border-dashed border-border p-12 text-center text-sm leading-[normal] text-muted-foreground">
           暂无内容。请到{' '}
-          <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-xs leading-[normal] text-foreground">
+          <code className="rounded-lg bg-muted px-1.5 py-0.5 font-mono text-xs leading-[normal] text-foreground">
             src/data/profile/side-hustles.ts
           </code>{' '}
           的 <code>profileSideHustles</code> 数组添加。
@@ -24,7 +24,7 @@ export default function SideHustleSection() {
       <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 max-[720px]:grid-cols-1">
         {profile.sideHustles.map((h, i) => (
           <li key={i} className="flex">
-            <Card className="w-full gap-3 py-5 transition-colors duration-200 hover:border-muted-foreground/40">
+            <Card className="w-full gap-3 py-5 transition-colors duration-200 hover:ring-muted-foreground/40">
               <CardHeader className="gap-2 px-5">
                 <div className="flex items-baseline justify-between gap-3">
                   <CardTitle className="text-[17px] leading-[normal]">{h.title}</CardTitle>

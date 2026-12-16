@@ -30,8 +30,11 @@ const SEMANTIC_ORDER = [
   'secondary', 'secondary-foreground',
   'muted', 'muted-foreground',
   'accent', 'accent-foreground',
-  'destructive',
+  'destructive', 'destructive-foreground',
   'border', 'input', 'ring',
+  'surface', 'surface-foreground',
+  'code', 'code-foreground', 'code-highlight', 'code-number',
+  'selection', 'selection-foreground',
 ];
 
 const decl = (name, value) => '  --' + name + ': ' + value + ';';
@@ -47,6 +50,9 @@ function blockFor(mode) {
   out.push(decl('radius-md', tokens.radius.md));
   out.push(decl('radius-lg', tokens.radius.lg));
   out.push(decl('radius-xl', tokens.radius.xl));
+  out.push(decl('radius-2xl', tokens.radius['2xl']));
+  out.push(decl('radius-3xl', tokens.radius['3xl']));
+  out.push(decl('radius-4xl', tokens.radius['4xl']));
   out.push('');
   out.push(decl('font-sans', tokens.font.sans));
   out.push(decl('font-mono', tokens.font.mono));
@@ -105,6 +111,9 @@ function buildTailwindTheme() {
     ['--radius-md', 'var(--radius-md)'],
     ['--radius-lg', 'var(--radius-lg)'],
     ['--radius-xl', 'var(--radius-xl)'],
+    ['--radius-2xl', 'var(--radius-2xl)'],
+    ['--radius-3xl', 'var(--radius-3xl)'],
+    ['--radius-4xl', 'var(--radius-4xl)'],
     ['--radius', 'var(--radius)'],
     ['--color-bg-0', 'var(--bg-0)'],
     ['--color-ink-1', 'var(--ink-1)'],
@@ -117,10 +126,13 @@ function buildTailwindTheme() {
   );
   const lines = [];
   for (const key of SEMANTIC_ORDER) lines.push('  --color-' + key + ': var(--' + key + ');');
-  lines.push('  --radius-sm: calc(var(--radius) - 4px);');
-  lines.push('  --radius-md: calc(var(--radius) - 2px);');
-  lines.push('  --radius-lg: var(--radius);');
-  lines.push('  --radius-xl: calc(var(--radius) + 4px);');
+  lines.push('  --radius-sm: ' + tokens.radius.sm + ';');
+  lines.push('  --radius-md: ' + tokens.radius.md + ';');
+  lines.push('  --radius-lg: ' + tokens.radius.lg + ';');
+  lines.push('  --radius-xl: ' + tokens.radius.xl + ';');
+  lines.push('  --radius-2xl: ' + tokens.radius['2xl'] + ';');
+  lines.push('  --radius-3xl: ' + tokens.radius['3xl'] + ';');
+  lines.push('  --radius-4xl: ' + tokens.radius['4xl'] + ';');
   lines.push('  --radius: ' + tokens.radius.base + ';');
   lines.push('  --color-bg-0: var(--bg-0);');
   lines.push('  --color-ink-1: var(--ink-1);');
