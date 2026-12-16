@@ -1,8 +1,8 @@
 # Hansen Web · 个人主页
 
-> [English](./README.md) | 中文
+> [English](./README.md) · 中文
 
-基于 **Next.js App Router + React + TypeScript** 构建的个人主页。玻璃拟态设计 + 极光氛围背景 + 客户端实时从 Hugo 博客拉取最新文章（零构建时同步）。
+基于 **Next.js 16 App Router + React 19 + TypeScript** 的个人主页，使用 **Tailwind CSS v4 + shadcn/ui** 和一套中性色设计令牌。静态导出、浅色/深色主题、滚动监听导航、打字机 Hero、实时拉取 Hugo 博客文章，以及精选项目网格。
 
 **在线访问**：https://hansendong.top
 
@@ -12,102 +12,120 @@
 
 | 桌面端 | 移动端 |
 | --- | --- |
-| ![桌面端全页](./screenshots/desktop-full.png) | ![移动端全页](./screenshots/mobile-full.png) |
+| ![桌面端整页](./screenshots/desktop-full.png) | ![移动端整页](./screenshots/mobile-full.png) |
 
-桌面端首屏：
+桌面端 Hero（首屏）：
 
-![桌面端首屏](./screenshots/desktop-hero.png)
+![桌面端 Hero](./screenshots/desktop-hero.png)
 
-移动端菜单：
+精选项目：
 
-![移动端菜单](./screenshots/mobile-menu-open.png)
+![精选项目](./screenshots/desktop-projects.png)
+
+移动端菜单抽屉：
+
+![移动端菜单打开](./screenshots/mobile-menu-open.png)
 
 ---
 
-## 功能特性
+## 功能
 
-- **Next.js App Router** + `output: 'export'` —— 纯静态站点，零运行时成本
-- **React** 默认走服务端组件；15 个组件里只有 8 个需要打包客户端 JS
-- **TypeScript strict** —— 数据、Hook、组件全程类型安全
-- **玻璃拟态 + 极光背景** —— 三团漂浮的径向光晕 + 颗粒噪点叠加 + `backdrop-filter` 玻璃卡片
-- **滚动监听** —— 单一 `IntersectionObserver` 同时驱动桌面 `SideNav` 和移动端 `MobileMenu`（`NavController` 封装）
-- **Hero 打字机** —— `type → pause → delete` 状态机，带 `prefers-reduced-motion` 守卫
-- **Scroll-driven 滚动联动效果** —— `PageContent` 持有唯一的 `useLayoutEffect` 滚动监听；读取 `--scroll-fade-threshold`（定义在 `globals.css :root` 的 CSS 变量），切换 `.hero__scroll` 的 `.is-faded`（opacity 0 + `pointer-events: none` + `tabIndex={-1}`）以及 `.below-hero` 的 `.is-lifted`（`translateY(-70px)` + 匹配的 `margin-bottom` 抵消布局位移）。rAF 合并（每帧最多 1 次 `setState`）。`prefers-reduced-motion` 分文件处理：pill 透明度瞬切、停掉 pill 内部 bounce、还原 transform + margin-bottom。
-- **博客 Feed 实时拉取** —— 客户端 `fetch()` `https://blog.hansendong.top/index.json`，`cache: "no-store"`；5 分钟轮询 + `visibilitychange` 触发刷新，不需要构建期同步
-- **Open Graph + JSON-LD** —— 完整的元数据 API：`Person` + `WebSite` + `WebPage` 结构化数据
-- **移动优先响应式** —— 断点 640 / 720 / 900 / 1180 px
+- **Next.js App Router**，`output: 'export'` —— 纯静态站点，零运行时成本
+- **React 19**，默认为服务端组件；只有需要交互的地方才下发客户端 JS
+- **TypeScript strict** —— 数据、hooks 和组件全量类型安全
+- **Tailwind CSS v4 + shadcn/ui** —— `new-york` 风格、neutral 基色、`data-slot` 基础组件（`Button`、`Card`、`Badge`、`Separator`、`Sheet`、`Tooltip`），Radix UI、`class-variance-authority`、lucide 图标
+- **设计令牌** —— `tokens.json` 是唯一来源；`scripts/build-tokens.mjs` 生成 `src/styles/tokens.generated.css` 与 `src/styles/tailwind-theme.generated.css`；`npm run check:tokens` 在生成物过期时报错。配色与博客主题 **[hugo-theme-quire](https://github.com/Hansen1018/hugo-theme-quire)** 保持一致
+- **浅色 / 深色主题** —— `:root` 是默认深色，`[data-theme="light"]` 覆盖它。`layout.tsx` 里的内联脚本在首屏绘制前根据 `localStorage`（或系统偏好）写入 `data-theme`；`ThemeToggle` 负责持久化选择。浅色模式页面画布用 `--muted`，顶部 480px 渐隐回 `--background`
+- **滚动监听（scroll-spy）** —— 一个 `IntersectionObserver` 通过 `NavController` 同时驱动 `SideNav`（桌面端）和 `MobileMenu`（移动端）
+- **Hero 打字机** —— `type → pause → delete` 状态机，带 `prefers-reduced-motion` 保护
+- **实时博客流** —— 客户端 `fetch()` `https://blog.hansendong.top/index.json`（`cache: "no-store"`），每 5 分钟轮询并在 `visibilitychange` 时刷新；构建期不做同步
+- **精选项目** —— 数据来自 `src/data/profile/projects.ts`；featured 卡片占满整行，封面加载失败时回退到项目首字母。当前条目：`hugo-theme-quire`、`hugo-theme-lumenveil`、`hansen-web`
+- **Open Graph + JSON-LD** —— metadata API、`Person` + `WebSite` + `WebPage` 结构化数据、canonical、sitemap、robots 与 `llms.txt`
+- **响应式** —— 移动端抽屉、流式布局、reduced-motion 支持
 
 ## 技术栈
 
 | 层 | 工具 | 版本 |
 | --- | --- | --- |
-| 框架 | Next.js（App Router，`output: 'export'`） | — |
-| UI | React + react-dom | — |
+| 框架 | Next.js（App Router，`output: 'export'`） | 16.x |
+| UI | React + react-dom | 19.x |
 | 语言 | TypeScript（strict） | — |
-| 样式 | 原生 CSS · BEM 命名 | — |
-| 图片生成 | sharp（SVG → PNG for `og.png`） | — |
-| 博客 feed | Hugo `index.json`（实时拉取，CORS 开启） | — |
-| 部署 | `rsync` over SSH → `/var/www/hansen-web/` | — |
-| 测试 | vitest + @testing-library/react + jsdom | 5.0 / 16 |
+| 样式 | Tailwind CSS v4 + shadcn/ui（new-york，neutral） | 4.x |
+| 基础组件 | radix-ui、class-variance-authority、lucide-react | — |
+| 令牌 | `tokens.json` → `scripts/build-tokens.mjs` | — |
+| OG 图 | `sharp`（SVG → PNG） | — |
+| 博客数据 | Hugo `index.json`（实时拉取，CORS 已开） | — |
+| 测试 | Vitest + @testing-library/react + jsdom | 5.x / 16.x |
+| 部署 | `deploy.sh` 通过 `rsync` → `/var/www/hansen-web/` | — |
 
 ## 快速开始
 
 ```bash
 npm install
 npm run dev          # http://localhost:5173
-npm run build        # 输出到 out/
-npm test             # vitest run（组件测试在 tests/components/）
+npm run build        # 静态导出到 out/
+npm test             # vitest run（123 个测试）
 npm run type-check   # tsc --noEmit
+npm run check:tokens # 生成的令牌 CSS 过期时失败
 ```
 
-`npm run build` 会先跑一个 prebuild 步骤：
+`npm run build` 之前会先跑一个 prebuild：
 
 ```
 prebuild
-└── scripts/gen-og.mjs           # public/og.svg → public/og.png（1200×630）
+└── scripts/gen-og.mjs          # public/og.svg → public/og.png（1200×630）
 ```
 
-## 项目结构
+## 目录结构
 
-```
+```text
 hansen-web/
 ├── package.json
 ├── next.config.mjs            # output: 'export' + images.unoptimized
 ├── tsconfig.json              # strict 模式，@/* 路径别名
-├── vitest.config.ts           # jsdom 环境，@ 别名指向 ./src，setup 文件
-├── deploy.sh                  # 原子替换 + rsync + post-deploy 健康检查
-├── public/                    # favicon、og.svg（构建后产物）
-├── screenshots/               # README 预览图（桌面 / 移动）
+├── components.json            # shadcn/ui 配置（new-york，neutral）
+├── tokens.json                # 与 hugo-theme-quire 共用的设计令牌
+├── vitest.config.ts           # jsdom 环境，@ → ./src，setup 文件
+├── deploy.sh                  # 原子替换 + 健康检查 + 博客交接
+├── public/                    # favicon、og.svg / og.png、llms.txt、robots、sitemap
+├── screenshots/               # README 预览图
 ├── scripts/
-│   ├── gen-og.mjs             # SVG → PNG（prebuild 钩子）
+│   ├── build-tokens.mjs       # tokens.json → 生成的 CSS（+ --check）
+│   ├── gen-og.mjs             # SVG → PNG（prebuild hook）
 │   ├── capture-previews.mjs
-│   ├── audit-cyan-light.mjs   # WCAG 青色对比度审计
-│   └── verify-*.mjs           # 侧导航 + computed style 校验
+│   └── verify-*.mjs / audit-*.mjs
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx         # metadata + JSON-LD
-│   │   ├── page.tsx           # 组合所有 section
-│   │   └── globals.css        # CSS 变量（含 --scroll-pill-gap、--scroll-pill-height、--scroll-fade-threshold）+ reset
+│   │   ├── layout.tsx         # metadata、JSON-LD、绘制前主题脚本
+│   │   ├── page.tsx           # 页面装配
+│   │   └── globals.css        # Tailwind v4 分层 + 令牌导入 + 基础规则
 │   ├── components/
-│   │   ├── NavController.tsx          # client —— scroll-spy 调度
-│   │   ├── SideNav.tsx                # server —— 纯展示
-│   │   ├── MobileMenu.tsx             # client —— 抽屉 + body 滚动锁
-│   │   ├── SectionShell.tsx           # client —— IntersectionObserver 渐入
-│   │   ├── BackgroundLayer.tsx        # server —— 纯 CSS 动画
-│   │   ├── HeroSection.tsx            # client —— 打字机 + 滚动 pill（消费 `scrollFaded` prop）
-│   │   ├── PageContent.tsx            # client —— 持有唯一滚动监听；计算 `scrollFaded` + 应用 `.is-lifted`
-│   │   ├── AboutSection.tsx           # server —— 纯展示
-│   │   ├── ProjectsSection.tsx        # client —— onError 处理器
-│   │   ├── SkillsSection.tsx          # server —— 纯展示
-│   │   ├── BlogSection.tsx            # client —— 挂载时 fetch
-│   │   ├── TimelineSection.tsx        # server —— 纯展示
-│   │   ├── SideHustleSection.tsx      # server —— 纯展示
-│   │   ├── ContactSection.tsx         # server —— 纯展示
-│   │   ├── ThemeToggle.tsx            # client —— data-theme + localStorage 同步
-│   │   └── socialIcons.ts             # 共享 SVG path
+│   │   ├── NavController.tsx          # client —— 滚动监听中枢
+│   │   ├── SideNav.tsx                # server —— 展示型
+│   │   ├── MobileMenu.tsx             # client —— Sheet 抽屉
+│   │   ├── SectionShell.tsx           # client —— IntersectionObserver 淡入
+│   │   ├── BackgroundLayer.tsx        # server —— 明暗画布与顶部渐隐
+│   │   ├── HeroSection.tsx            # client —— 打字机 + 滚动提示
+│   │   ├── PageContent.tsx            # client —— 滚动状态 + 区块组装
+│   │   ├── AboutSection.tsx           # server
+│   │   ├── ProjectsSection.tsx        # client —— 封面错误回退
+│   │   ├── SkillsSection.tsx          # server
+│   │   ├── BlogSection.tsx            # client —— 实时拉取
+│   │   ├── TimelineSection.tsx        # server
+│   │   ├── SideHustleSection.tsx      # server
+│   │   ├── ContactSection.tsx         # server
+│   │   ├── ThemeToggle.tsx            # client —— data-theme + localStorage
+│   │   ├── socialIcons.ts             # 共用 SVG 路径
+│   │   └── ui/                        # shadcn/ui 基础组件
+│   │       ├── badge.tsx
+│   │       ├── button.tsx
+│   │       ├── card.tsx
+│   │       ├── separator.tsx
+│   │       ├── sheet.tsx
+│   │       └── tooltip.tsx
 │   ├── data/
-│   │   └── profile/                   # 全部内容，按 section 拆分的文件
-│   │       ├── index.ts               # Profile interface + 顶部字段 + socials + navSections + aggregator
+│   │   └── profile/                   # 内容按区块拆分
+│   │       ├── index.ts               # 接口、身份、社交链接、navSections
 │   │       ├── about.ts
 │   │       ├── projects.ts
 │   │       ├── skills.ts
@@ -115,112 +133,91 @@ hansen-web/
 │   │       ├── blog.ts
 │   │       └── timeline.ts
 │   ├── hooks/
-│   │   └── useActiveSection.ts        # scroll-spy 状态机
+│   │   └── useActiveSection.ts        # 滚动监听状态
+│   ├── lib/
+│   │   └── hue.ts
 │   └── styles/
-│       ├── background-layer.css            # BackgroundLayer + aurora
-│       ├── side-nav.css                    # SideNav
-│       ├── mobile-menu.css                 # MobileMenu
-│       ├── section-shell.css               # SectionShell
-│       ├── about-section.css               # AboutSection
-│       ├── hero-section.css                # HeroSection + scroll-fade + reduced-motion
-│       ├── page-layout.css                 # below-hero lift + reduced-motion
-│       ├── projects-section.css            # ProjectsSection
-│       ├── skills-section.css              # SkillsSection
-│       ├── blog-section.css                # BlogSection
-│       ├── timeline-section.css            # TimelineSection
-│       ├── side-hustle-section.css         # SideHustleSection
-│       ├── contact-section.css             # ContactSection
-│       ├── theme-toggle.css                # ThemeToggle
-│       └── utilities.css                   # Page wrapper
-                                          # 在 layout.tsx 中分别导入
-                                          # （Turbopack 不解析 CSS @import）
+│       ├── motion.css                 # Tailwind utilities 用的关键帧
+│       ├── tokens.generated.css       # 生成物 —— 不要手改
+│       └── tailwind-theme.generated.css
 └── tests/
-    ├── setup.ts                     # @testing-library/jest-dom + IntersectionObserver mock + cleanup
+    ├── setup.ts
     ├── components/
     │   ├── BlogSection.test.tsx
     │   ├── ContactSection.test.tsx
     │   ├── HeroSection.test.tsx
-    │   ├── PageContent.test.tsx     # 14 个 case：阈值解析、初始 state、rAF 合并、卸载清理
+    │   ├── PageContent.test.tsx
     │   └── SectionShell.test.tsx
+    ├── deploy/
+    │   ├── blog-handover.test.ts
+    │   ├── csp-assert.test.ts
+    │   └── csp-escape.test.ts
     └── lib/
         └── hue.test.ts
 ```
 
 ## 架构
 
-### Server vs Client 组件
+### 服务端 / 客户端组件
 
-App Router 默认使用 React Server Components。这个站点只在真正需要交互的地方加载 JS：
+App Router 默认使用 React 服务端组件。页面在 `src/app/page.tsx` 里组装：
+
+```
+BackgroundLayer → NavController → ThemeToggle → PageContent（Hero、关于、项目、技能、博客、经历、副业、联系）
+```
 
 | 组件 | 类型 | 原因 |
 | --- | --- | --- |
-| `BackgroundLayer` | Server | 纯 CSS 动画，零 JS |
-| `AboutSection` | Server | 纯展示 |
-| `ProjectsSection` | Client | `<img onError>` 处理器 |
-| `SkillsSection` | Server | 纯展示 |
-| `BlogSection` | Client | 挂载时实时拉 Hugo `index.json`，5 分钟轮询 + visibilitychange 刷新 |
-| `TimelineSection` | Server | 纯展示 |
-| `SideHustleSection` | Server | 纯展示 |
-| `ContactSection` | Server | 纯展示 |
-| `PageContent` | Client | 单一滚动监听 → 驱动 `.is-faded`（hero pill）+ `.is-lifted`（below-hero）；读取 `--scroll-fade-threshold` CSS 变量 |
+| `BackgroundLayer` | Server | 纯 CSS 背景，零 JS |
+| `AboutSection` / `SkillsSection` / `TimelineSection` / `SideHustleSection` / `ContactSection` | Server | 纯展示 |
+| `SideNav` | Server | 纯展示，props 来自 controller |
 | `HeroSection` | Client | 打字机状态机 |
-| `SectionShell` | Client | IntersectionObserver 渐入 |
-| `SideNav` | Server | 纯展示，接收 props |
-| `MobileMenu` | Client | 开关状态 + body 滚动锁 |
-| `NavController` | Client | 给 SideNav + MobileMenu 提供 scroll-spy |
-| `ThemeToggle` | Client | data-theme + localStorage 同步，mount 前禁用 |
+| `ProjectsSection` | Client | 封面 `onError` 回退 |
+| `BlogSection` | Client | 实时拉取 + 轮询 |
+| `SectionShell` | Client | IntersectionObserver 淡入 |
+| `NavController` | Client | 两套导航共用滚动监听 |
+| `MobileMenu` | Client | Sheet 开合 + 锁定 body 滚动 |
+| `PageContent` | Client | 滚动状态与区块组装 |
+| `ThemeToggle` | Client | `data-theme` + localStorage |
+| `ui/separator`、`ui/sheet`、`ui/tooltip` | Client | Radix 交互组件 |
 
-8 个 section 组件里 5 个是纯 HTML。交互层（scroll-spy、打字机、移动端抽屉、博客 fetch）是唯一的客户端 JS。
+交互层（滚动监听、打字机、抽屉、实时博客、主题切换）是唯一下发到客户端的 JS。
 
-### Scroll-spy
+### 设计令牌与主题
 
-`src/hooks/useActiveSection.ts` 是 Vue composable 的 1:1 移植：
+```bash
+node scripts/build-tokens.mjs         # 写入 src/styles/{tokens,tailwind-theme}.generated.css
+node scripts/build-tokens.mjs --check # 生成物过期时失败
+```
 
-1. 选 `rect.top <= 0.3 × innerHeight` 且 `rect.top` 最大的那个 section
-2. 最后一个 section 兜底：如果最后一个 section 完整落在视口内，强制选中它
-3. 顶部兜底：如果没匹配项，选离触发线最近且在它下方的那一个
+`tokens.json` 包含深/浅两套 shadcn/ui 中性色语义令牌、圆角刻度和字体栈。语义值要与博客主题的 `tokens.json`（[`hugo-theme-quire`](https://github.com/Hansen1018/hugo-theme-quire)）保持同步；只有博客需要的令牌放在主题那一侧的 `themeOnly`。
 
-`NavController` 调用这个 hook 一次，把 `active` + `scrollTo` 同时喂给 `SideNav`（桌面）和 `MobileMenu`（移动端）—— 单 observer 实例，无重复监听。
+`:root` 是默认深色，`[data-theme="light"]` 覆盖它。`ThemeToggle` 写入 `localStorage.theme`；`layout.tsx` 的内联脚本会在首屏绘制前应用已保存（或系统）主题，`viewport.themeColor` 也跟着主题走。
 
-### 样式
+### 滚动监听
 
-样式拆分在 `src/styles/` 下 14 个 per-section 文件，每个在 `src/app/layout.tsx` 中独立导入。类名遵循 BEM（`block__element--modifier`）。不用 CSS Modules、不用 styled-components —— 直接用全局 CSS，因为 Next.js 只编译一次，而且类名已经足够命名空间化。
+`src/hooks/useActiveSection.ts` 里的 `useActiveSection`：
 
-为什么独立导入而非用 `@import` 聚合：Next.js 16 的默认打包器（Turbopack）不解析 CSS `@import` 语句，所以一个聚合文件加 `@import` 在生产环境会变成空内容。独立导入既绕开这个问题，也保留了每个文件的所有权。
+1. 取 `rect.top <= 0.3 × innerHeight` 且 `rect.top` 最大的 section
+2. 最后一个 section 完全在视口内时，优先选它
+3. 一个都没命中时，取触发线下方最近的一个
 
-Vue 版本用了 `<style scoped>`，会给选择器追加 `[data-v-xxx]` 属性来提特异性。Next.js 全局 CSS 里用双选择器模式（`.card--feature .card__thumb-logo--cover, .card__thumb-logo--cover`）来还原 Vue data 属性提供的特异性增益。
+`NavController` 只调用一次这个 hook，把 `active` + `scrollTo` 同时交给 `SideNav`（桌面）和 `MobileMenu`（移动端）。
+
+### 实时博客流
+
+`BlogSection` 在 mount 时用 `cache: "no-store"` 拉取 `https://blog.hansendong.top/index.json`，每 5 分钟轮询，并在 `visibilitychange` 时刷新。构建期不做同步，所以主页永远展示最新的 Hugo 文章。
 
 ## 部署
 
 ```bash
-# 远程原子替换（防止嵌套目录 bug：
-# 对已存在的 target 跑 `mv tmp target` 会创建出 target/tmp/）
-rm -rf /var/www/hansen-web.tmp
-mkdir -p /var/www/hansen-web.tmp
-rsync -a --delete out/ /var/www/hansen-web.tmp/
-rm -rf /var/www/hansen-web
-mv /var/www/hansen-web.tmp /var/www/hansen-web
-curl -fsSI https://hansendong.top/   # post-deploy 健康检查
+bash deploy.sh
 ```
 
-`deploy.sh` 封装了上面这套流程。缓存：CSS / JS chunk 文件名带 hash，是 immutable 的；HTML 走每小时重新校验。Cloudflare（NPM）挡在前面。
+`deploy.sh` 会构建静态导出、原子替换 `/var/www/hansen-web`（博客交接步骤会保留 `blog/feed.json`），然后跑部署后的健康检查。缓存策略：带 hash 的 CSS/JS 分片不可变，HTML 每小时 revalidate。Cloudflare 通过 NPM 挂在前面。
 
-## Bundle 体积
+`deploy.sh` 里的安全头检查会在宿主 nginx/Caddy 缺少 `cdn.jsdelivr.net` 的 `connect-src` / `font-src` 时报告 mismatch；建议的配置片段在 `deploy/nginx-security-headers.conf`。
 
-| 路由 | Page chunk | First Load JS |
-| --- | --- | --- |
-| `/` | 7.96 kB | 95.1 kB |
-| `/_not-found` | 873 B | 88.1 kB |
-| 共享 chunks | — | 87.2 kB |
-
-87.2 kB 共享基线拆解：
-- `framework-*.js`：53.6 kB（React 运行时）
-- `117-*.js`：31.7 kB（Next.js router + head）
-- 其他缓存 chunks：1.86 kB
-
-页面特有增量：hero 打字机（`HeroSection`）+ scroll-spy（`useActiveSection`）+ 移动端抽屉（`MobileMenu`）+ 博客 fetch（`BlogSection`）在共享基线上加 ~7.8 kB。静态 section（About / Skills / Timeline / SideHustle / Contact）加 0 kB。
-
-
-## License
+## 许可
 
 MIT —— 见 [LICENSE](./LICENSE)。
