@@ -113,7 +113,7 @@ export default function BlogSection() {
               <div className="font-mono text-xs leading-[normal] tracking-[0.04em] text-muted-foreground uppercase">
                 {formatDate(p.date)}
               </div>
-              <CardTitle className="text-[17px] leading-[1.4]">
+              <CardTitle className="text-[17px] leading-[1.4] max-[640px]:text-[18px]">
                 <a
                   href={`${blogCfg.base}${p.url || '#'}`}
                   target="_blank"
@@ -123,11 +123,11 @@ export default function BlogSection() {
                   {p.title}
                 </a>
               </CardTitle>
-              <CardDescription className="line-clamp-3 text-sm leading-[1.55]">{p.description}</CardDescription>
+              <CardDescription className="line-clamp-3 text-sm leading-[1.55] max-[640px]:text-[15px] max-[640px]:leading-[1.65]">{p.description}</CardDescription>
               {p.tags && p.tags.length > 0 && (
                 <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
                   {p.tags.slice(0, 3).map((t) => (
-                    <Badge key={t} variant="outline" className="font-mono text-[11px] font-normal text-muted-foreground">
+                    <Badge key={t} variant="outline" className="font-mono text-[11px] font-normal text-muted-foreground max-[640px]:text-xs">
                       {t}
                     </Badge>
                   ))}
@@ -142,7 +142,7 @@ export default function BlogSection() {
         href={blogCfg.moreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 block text-right text-sm text-foreground no-underline hover:underline hover:underline-offset-4"
+        className="mt-2 block text-right text-sm text-foreground no-underline hover:underline hover:underline-offset-4 max-[640px]:text-[15px]"
       >
         查看博客 →
       </a>
