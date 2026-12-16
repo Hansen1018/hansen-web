@@ -108,7 +108,7 @@ export default function HeroSection({ scrollFaded = false }: { scrollFaded?: boo
           >
             <span
               aria-hidden="true"
-              className="size-3 animate-pulse-dot rounded-full bg-[var(--accent-success)] motion-reduce:animate-none"
+              className="size-3 animate-pulse-dot rounded-full bg-status-online motion-reduce:animate-none"
             />
           </span>
         </div>
@@ -120,7 +120,7 @@ export default function HeroSection({ scrollFaded = false }: { scrollFaded?: boo
               asChild
               variant="outline"
               size="icon"
-              className="size-9 rounded-full text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground"
             >
               <a
                 href={s.url}
@@ -142,7 +142,7 @@ export default function HeroSection({ scrollFaded = false }: { scrollFaded?: boo
 
         <div className={`mb-7 inline-flex flex-wrap justify-center gap-2 ${FADE_UP}`} style={{ animationDelay: '.15s' }}>
           <Badge variant="outline" className="gap-2 font-normal text-muted-foreground">
-            <span aria-hidden="true" className="size-[7px] flex-none animate-pulse-dot rounded-full bg-[var(--accent-success)] motion-reduce:animate-none" />
+            <span aria-hidden="true" className="size-[7px] flex-none animate-pulse-dot rounded-full bg-status-online motion-reduce:animate-none" />
             {profile.status}
           </Badge>
           <Badge variant="outline" className="gap-2 font-normal text-muted-foreground">
@@ -182,7 +182,7 @@ export default function HeroSection({ scrollFaded = false }: { scrollFaded?: boo
         </p>
 
         <div className={`mt-9 flex gap-3 ${FADE_UP}`} style={{ animationDelay: '.46s' }}>
-          <Button asChild size="lg" className="rounded-full">
+          <Button asChild size="lg">
             <a href="#projects">
               查看作品
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -196,7 +196,7 @@ export default function HeroSection({ scrollFaded = false }: { scrollFaded?: boo
               </svg>
             </a>
           </Button>
-          <Button asChild variant="outline" size="lg" className="rounded-full">
+          <Button asChild variant="outline" size="lg">
             <a href="https://blog.hansendong.top/about" target="_blank" rel="noopener noreferrer">
               联系我
             </a>
@@ -209,7 +209,7 @@ export default function HeroSection({ scrollFaded = false }: { scrollFaded?: boo
         aria-label="向下滚动"
         aria-hidden={scrollFaded || undefined}
         tabIndex={scrollFaded ? -1 : undefined}
-        className={`absolute bottom-[var(--scroll-pill-gap,32px)] left-1/2 grid h-[var(--scroll-pill-height,38px)] w-[22px] -translate-x-1/2 place-items-start justify-items-center rounded-full border-[1.5px] border-border pt-1.5 transition-[border-color,opacity] duration-300 [&.is-faded]:pointer-events-none [&.is-faded]:opacity-0 hover:border-muted-foreground motion-reduce:transition-none ${scrollFaded ? 'is-faded' : ''}`}
+        className={`absolute bottom-[var(--scroll-pill-gap,32px)] left-1/2 grid h-[var(--scroll-pill-height,38px)] w-[22px] -translate-x-1/2 place-items-start justify-items-center rounded-xl border-[1.5px] border-border pt-1.5 transition-[border-color,opacity] duration-300 [&.is-faded]:pointer-events-none [&.is-faded]:opacity-0 hover:border-muted-foreground motion-reduce:transition-none ${scrollFaded ? 'is-faded' : ''}`}
       >
         <span
           aria-hidden="true"

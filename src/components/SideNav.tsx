@@ -17,7 +17,7 @@ interface SideNavProps {
 export default function SideNav({ active, onJump }: SideNavProps) {
   return (
     <nav data-testid="side-nav" className="fixed top-1/2 right-[clamp(20px,3vw,40px)] z-50 -translate-y-1/2 max-[900px]:hidden" aria-label="主导航">
-      <ul className="m-0 flex list-none flex-col gap-1.5 rounded-full border border-border bg-card px-2.5 py-3.5">
+      <ul className="m-0 flex list-none flex-col gap-1.5 rounded-lg border border-border bg-card px-2.5 py-3.5 shadow-sm">
         {navSections.map((s) => {
           const isActive = active === s.id
           return (
@@ -30,12 +30,11 @@ export default function SideNav({ active, onJump }: SideNavProps) {
                 aria-label={s.label}
                 onClick={() => onJump(s.id)}
                 className={[
-                  'group relative grid size-7 place-items-center rounded-full p-px',
-                  'bg-transparent transition-colors duration-250',
-                  'hover:bg-transparent focus-visible:bg-transparent',
+                  'group relative grid size-8 place-items-center rounded-md p-0',
+                  'bg-transparent transition-colors duration-150',
                   isActive
-                    ? 'text-[var(--ink-1)]'
-                    : 'text-[var(--ink-3)] [[data-theme=light]_&]:text-[var(--ink-2)] hover:text-[var(--ink-1)]',
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-foreground',
                 ].join(' ')}
               >
                 <span
@@ -50,7 +49,7 @@ export default function SideNav({ active, onJump }: SideNavProps) {
                 <span
                   aria-hidden="true"
                   className={[
-                    'pointer-events-none absolute top-1/2 right-[calc(100%+12px)] whitespace-nowrap rounded-[6px] border px-2.5 py-1 leading-[normal]',
+                    'pointer-events-none absolute top-1/2 right-[calc(100%+12px)] whitespace-nowrap rounded-md border px-2.5 py-1 leading-[normal]',
                     'font-mono text-xs tracking-[0.06em]',
                     'border-border bg-popover text-popover-foreground shadow-sm',
                     'transition-[opacity,transform] duration-200',

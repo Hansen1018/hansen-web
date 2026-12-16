@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { navSections } from '@/data/profile'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { Button } from '@/components/ui/button'
 
 interface MobileMenuProps {
   active: string
@@ -26,27 +27,21 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button
+        <Button
           ref={triggerRef}
           type="button"
+          variant="outline"
+          size="icon"
           data-testid="mobile-menu-trigger"
           aria-label="菜单"
-          className={[
-            'hidden max-[900px]:inline-flex',
-            'fixed top-[14px] right-[14px] z-100 size-9 items-center justify-center rounded-full p-0',
-            'border border-[var(--glass-border)] bg-[var(--glass-bg)]',
-            'shadow-[var(--glass-shadow)] backdrop-blur-[20px] backdrop-saturate-[1.4]',
-            'text-[var(--ink-1)] cursor-pointer transition-[background,border-color,transform] duration-200',
-            'hover:bg-[var(--glass-bg-hover)] hover:border-[var(--line-strong)] hover:scale-[1.06]',
-            'active:scale-[0.94]',
-          ].join(' ')}
+          className="fixed top-[14px] right-[14px] z-100 hidden max-[900px]:inline-flex"
         >
           <span className="relative flex h-[14px] w-5 flex-col justify-between" aria-hidden="true">
             <span className="block h-0.5 rounded-[1px] bg-current" />
             <span className="block h-0.5 rounded-[1px] bg-current" />
             <span className="block h-0.5 rounded-[1px] bg-current" />
           </span>
-        </button>
+        </Button>
       </SheetTrigger>
 
       <SheetContent
@@ -69,26 +64,20 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
       >
         <SheetTitle className="sr-only">主导航</SheetTitle>
         <SheetClose asChild>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="icon"
             data-testid="mobile-menu-close"
             aria-label="关闭菜单"
-            className={[
-              'fixed top-[14px] right-[14px] z-100 inline-flex size-9 items-center justify-center rounded-full p-0',
-              'border border-[var(--glass-border)] bg-[var(--glass-bg)]',
-              'shadow-[var(--glass-shadow)] backdrop-blur-[20px] backdrop-saturate-[1.4]',
-              'text-[var(--ink-1)] cursor-pointer transition-[background,border-color,transform] duration-200',
-              'hover:bg-[var(--glass-bg-hover)] hover:border-[var(--line-strong)] hover:scale-[1.06]',
-              'active:scale-[0.94]',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-1)]',
-            ].join(' ')}
+            className="fixed top-[14px] right-[14px] z-100"
           >
             <span className="relative flex h-[14px] w-5 flex-col justify-between" aria-hidden="true">
               <span className="block h-0.5 translate-y-[6px] rotate-45 rounded-[1px] bg-current" />
               <span className="block h-0.5 rounded-[1px] bg-current opacity-0" />
               <span className="block h-0.5 -translate-y-[6px] -rotate-45 rounded-[1px] bg-current" />
             </span>
-          </button>
+          </Button>
         </SheetClose>
         <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
           {navSections.map((s) => {
@@ -100,12 +89,12 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
                   aria-current={isActive ? 'true' : undefined}
                   onClick={() => jump(s.id)}
                   className={[
-                    'flex w-full items-center gap-3.5 rounded-[var(--radius-sm)] border-0 px-3.5 py-3 text-left',
-                    'font-mono text-sm tracking-[0.06em] cursor-pointer',
-                    'transition-[color,background] duration-200',
+                    'flex w-full items-center gap-3.5 rounded-md border-0 px-3.5 py-3 text-left',
+                    'font-mono text-sm font-medium tracking-[0.06em] cursor-pointer',
+                    'transition-colors duration-150',
                     isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground',
                     'hover:bg-accent hover:text-accent-foreground',
-                    'focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:outline-none',
+                    'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
                   ].join(' ')}
                 >
                   <span

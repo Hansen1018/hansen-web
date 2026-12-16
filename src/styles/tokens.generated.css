@@ -63,6 +63,8 @@
   --accent-soft: var(--secondary);
   --accent-success: oklch(0.723 0.191 142.5);
   --accent-success-glow: oklch(0.723 0.191 142.5 / 40%);
+  --status-online: oklch(0.723 0.191 142.5);
+  --status-online-glow: oklch(0.723 0.191 142.5 / 40%);
 }
 
 [data-theme="light"] {
@@ -124,4 +126,6 @@
   --accent-soft: var(--secondary);
   --accent-success: oklch(0.723 0.191 142.5);
   --accent-success-glow: oklch(0.723 0.191 142.5 / 40%);
+  --status-online: oklch(0.723 0.191 142.5);
+  --status-online-glow: oklch(0.723 0.191 142.5 / 40%);
 }

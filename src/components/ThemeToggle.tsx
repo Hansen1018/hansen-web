@@ -55,7 +55,7 @@ export default function ThemeToggle() {
     <Button
       ref={buttonRef}
       type="button"
-      variant="ghost"
+      variant="outline"
       size="icon"
       data-testid="theme-toggle"
       onClick={toggle}
@@ -63,16 +63,10 @@ export default function ThemeToggle() {
       title={label}
       aria-disabled={!mounted}
       className={[
-        // geometry kept; surface comes from shadcn tokens
-        'fixed top-[18px] right-[18px] z-50 size-10 rounded-full',
-        'border border-border bg-background/80 text-foreground/80',
-        'shadow-[var(--glass-shadow)] backdrop-blur-[24px]',
-        'transition-[color,background,border-color,transform] duration-200',
-        'hover:bg-accent hover:text-accent-foreground hover:border-ring hover:scale-[1.06]',
-        'active:scale-[0.94]',
-        'aria-disabled:cursor-default',
+        'fixed top-[18px] right-[18px] z-50',
+        'aria-disabled:cursor-default aria-disabled:opacity-50',
         // ≤720px: nudged left so it clears the mobile menu button
-        'max-[720px]:top-[14px] max-[720px]:right-16 max-[720px]:size-9',
+        'max-[720px]:top-[14px] max-[720px]:right-16',
       ].join(' ')}
     >
       <span aria-hidden="true" suppressHydrationWarning className="inline-flex items-center justify-center text-inherit">
