@@ -22,7 +22,7 @@ export default function ContactSection() {
             欢迎随时联系。
           </p>
 
-          <Button asChild size="lg" className="rounded-full">
+          <Button asChild size="lg">
             <a href={`mailto:${profile.email}`}>
               <span>{profile.email}</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -41,7 +41,7 @@ export default function ContactSection() {
             <ul className="m-0 mt-4 flex list-none flex-wrap justify-center gap-2 p-0">
               {profile.socials.map((s) => (
                 <li key={s.url}>
-                  <Button asChild variant="outline" size="sm" className="rounded-full">
+                  <Button asChild variant="outline" size="sm">
                     <a href={s.url} target="_blank" rel="noopener noreferrer" title={s.label}>
                       <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
                         <path

@@ -33,4 +33,5 @@
   --color-line: var(--line);
   --color-glass: var(--glass-bg);
   --color-glass-border: var(--glass-border);
+  --color-status-online: var(--status-online);
 }

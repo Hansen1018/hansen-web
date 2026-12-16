@@ -70,11 +70,11 @@ export default function SectionShell({ id, index, eyebrow, title, children }: Se
       ].join(' ')}
     >
       <header className="mb-12 grid grid-cols-[auto_1fr_auto] items-baseline gap-[18px] pb-1 max-[640px]:grid-cols-[auto_1fr] max-[640px]:gap-3">
-        <div className="flex items-baseline gap-3 font-mono text-xs leading-[normal] tracking-[0.18em] text-[var(--ink-3)] uppercase">
+        <div className="flex items-baseline gap-3 font-mono text-xs leading-[normal] tracking-[0.18em] text-muted-foreground uppercase">
           <span className="font-medium text-muted-foreground">
             {index}
           </span>
-          <span className="text-[var(--ink-3)] [[data-theme=light]_&]:text-[var(--ink-2)]">{eyebrow}</span>
+          <span className="text-muted-foreground">{eyebrow}</span>
         </div>
         <h2 className="m-0 pb-1 text-[length:clamp(28px,4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em] whitespace-nowrap text-foreground">
           {title}
