@@ -40,7 +40,7 @@ export const profileProjects: Project[] = [
     tags:     ['Next.js', 'React', 'TypeScript', 'shadcn UI', 'MIT'],
     link:     'https://github.com/Hansen1018/hansen-web',
     repo:     'https://github.com/Hansen1018/hansen-web',
-    logo:     'https://hansendong.top/og.png',
+    logo:     'https://hansendong.top/og.png?v=2',
     logoFit:  'cover',
     year:     2026,
     featured: true,

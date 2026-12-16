@@ -28,14 +28,14 @@ export const metadata: Metadata = {
       '1989 年生的完美主义者，Vibe Coding 工程师。记录博主、客制外设与 PT/服务器副业。',
     url: '/',
     siteName: 'Hansen',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Hansen · 主页' }],
+    images: [{ url: '/og.png?v=2', width: 1200, height: 630, alt: 'Hansen · 主页' }],
     locale: 'zh_CN',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Hansen · 主页',
     description: '1989 年生的完美主义者，Vibe Coding 工程师。',
-    images: ['/og.png'],
+    images: ['/og.png?v=2'],
   },
   robots: {
     index: true,
@@ -94,7 +94,7 @@ const jsonLd = {
       inLanguage: 'zh-CN',
       primaryImageOfPage: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/og.png`,
+        url: `${SITE_URL}/og.png?v=2`,
         width: 1200,
         height: 630,
       },
