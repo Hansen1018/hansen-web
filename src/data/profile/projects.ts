@@ -10,6 +10,17 @@ import type { Project } from './index'
 
 export const profileProjects: Project[] = [
   {
+    title:    'hugo-theme-quire',
+    desc:     '自己写的 Hugo 主题，本站正在用：shadcn UI 组件库、浅色/深色、归档页与娱乐页、搜索、相册，GPL-3.0。',
+    tags:     ['Hugo', 'Theme', 'shadcn', 'CSS', 'GPL-3.0'],
+    link:     'https://github.com/Hansen1018/hugo-theme-quire',
+    repo:     'https://github.com/Hansen1018/hugo-theme-quire',
+    logo:     'https://raw.githubusercontent.com/Hansen1018/hugo-theme-quire/main/static/og.png',
+    logoFit:  'cover',
+    year:     2026,
+    featured: true,
+  },
+  {
     title:    'hugo-theme-lumenveil',
     desc:     'A luminous Hugo theme with glass surfaces, aurora ambience, light and dark modes, search, taxonomies, and a reading-first experience.',
     tags:     ['Hugo', 'Theme', 'CSS', 'Glassmorphism', 'GPL-3.0'],
@@ -33,16 +44,5 @@ export const profileProjects: Project[] = [
     logoFit:  'cover',
     year:     2026,
     featured: true,
-  },
-  {
-    title:    'nofx',
-    desc:     '开源 AI 交易操作系统 · 市场数据 → AI 推理 → 交易执行 · 自托管多交易所支持',
-    tags:     ['Go', 'TypeScript', 'Shell', 'Python', 'AGPL-3.0'],
-    link:     'https://github.com/Hansen1018/nofx',
-    repo:     'https://github.com/Hansen1018/nofx',
-    logo:     'https://raw.githubusercontent.com/Hansen1018/nofx/Individual/screenshots/dashboard-page.png',
-    logoFit:  'cover',
-    year:     2026,
-    featured: false,
   },
 ]
