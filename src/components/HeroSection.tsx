@@ -209,7 +209,7 @@ export default function HeroSection({ scrollFaded = false }: { scrollFaded?: boo
         aria-label="向下滚动"
         aria-hidden={scrollFaded || undefined}
         tabIndex={scrollFaded ? -1 : undefined}
-        className={`absolute bottom-[var(--scroll-pill-gap,32px)] left-1/2 grid h-[var(--scroll-pill-height,38px)] w-[22px] -translate-x-1/2 place-items-start justify-items-center rounded-xl border-[1.5px] border-border pt-1.5 transition-[border-color,opacity] duration-300 [&.is-faded]:pointer-events-none [&.is-faded]:opacity-0 hover:border-muted-foreground motion-reduce:transition-none ${scrollFaded ? 'is-faded' : ''}`}
+        className={`absolute bottom-[var(--scroll-pill-gap,32px)] left-1/2 grid h-[var(--scroll-pill-height,38px)] w-[22px] -translate-x-1/2 place-items-start justify-items-center rounded-4xl border-[1.5px] border-border pt-1.5 transition-[border-color,opacity] duration-300 [&.is-faded]:pointer-events-none [&.is-faded]:opacity-0 hover:border-muted-foreground motion-reduce:transition-none ${scrollFaded ? 'is-faded' : ''}`}
       >
         <span
           aria-hidden="true"

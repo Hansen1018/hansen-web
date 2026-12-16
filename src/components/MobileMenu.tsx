@@ -47,14 +47,14 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
       <SheetContent
         side="right"
         showCloseButton={false}
-        overlayClassName="bg-black/50 transition-opacity duration-250"
+        overlayClassName="bg-black/30 backdrop-blur-sm transition-opacity duration-250"
         data-testid="mobile-menu-drawer"
         aria-label="主导航"
         className={[
           // geometry
           'w-[min(260px,72vw)] max-w-[min(260px,72vw)] gap-0 border-l border-border',
           'pt-[72px] px-4 pb-6',
-          'bg-background text-foreground shadow-lg',
+          'bg-popover text-popover-foreground shadow-xl',
           'overflow-y-auto overscroll-contain',
           // slide instead of shadcn's default enter/exit keyframes
           'animate-none data-[state=open]:animate-none data-[state=closed]:animate-none',
@@ -89,7 +89,7 @@ export default function MobileMenu({ active, onJump }: MobileMenuProps) {
                   aria-current={isActive ? 'true' : undefined}
                   onClick={() => jump(s.id)}
                   className={[
-                    'flex w-full items-center gap-3.5 rounded-md border-0 px-3.5 py-3 text-left',
+                    'flex w-full items-center gap-3.5 rounded-4xl border-0 px-3.5 py-3 text-left',
                     'font-mono text-sm font-medium tracking-[0.06em] cursor-pointer',
                     'transition-colors duration-150',
                     isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground',
