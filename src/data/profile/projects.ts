@@ -36,8 +36,8 @@ export const profileProjects: Project[] = [
     // Next.js codebase in this repo (Hansen1018/hansen-web), served at
     // https://hansendong.top.
     title:    'hansen-web',
-    desc:     '本站源码 · 你正在浏览的网站。Next.js 16 App Router + React + TypeScript，Glassmorphism 设计、极光氛围背景、scroll-spy 导航、打字机 hero、live Hugo 博客 feed、完整 SEO + JSON-LD 结构化数据、SSR/SSG 静态导出零运行时成本。',
-    tags:     ['Next.js', 'React', 'TypeScript', 'Glassmorphism', 'MIT'],
+    desc:     '本站源码 · 你正在浏览的网站。Next.js 16 App Router + React + TypeScript，Tailwind CSS v4 + shadcn UI、浅色/深色、scroll-spy 导航、打字机 hero、实时 Hugo 博客 feed、完整 SEO + JSON-LD，静态导出零运行时成本。',
+    tags:     ['Next.js', 'React', 'TypeScript', 'shadcn UI', 'MIT'],
     link:     'https://github.com/Hansen1018/hansen-web',
     repo:     'https://github.com/Hansen1018/hansen-web',
     logo:     'https://hansendong.top/og.png',
