@@ -41,6 +41,7 @@ export default function ProjectsSection() {
       <div className="grid grid-cols-2 gap-5 max-[720px]:grid-cols-1">
         {profile.projects.map((p) => {
           const showLogo = p.logo && !failedLogos.has(p.logo)
+          const bannerCover = p.logoFit === 'contain'
           return (
             <Card
               key={p.title}
@@ -58,8 +59,12 @@ export default function ProjectsSection() {
               >
                 <div
                   className={[
-                    'relative grid aspect-[16/9] place-items-center overflow-hidden bg-muted',
-                    p.featured ? 'aspect-[21/9] max-[720px]:aspect-[16/9]' : '',
+                    'relative grid place-items-center overflow-hidden bg-muted',
+                    bannerCover
+                      ? 'aspect-[3/1]'
+                      : p.featured
+                        ? 'aspect-[21/9] max-[720px]:aspect-[16/9]'
+                        : 'aspect-[16/9]',
                   ].join(' ')}
                 >
                   {showLogo ? (
@@ -70,7 +75,9 @@ export default function ProjectsSection() {
                       className={
                         p.logoFit === 'cover'
                           ? 'absolute inset-0 z-[1] block h-full w-full rounded-none bg-transparent object-cover object-top'
-                          : 'relative z-[1] h-[82%] w-auto max-h-[280px] max-w-[90%] rounded-3xl bg-background p-2.5 object-contain'
+                          : bannerCover
+                            ? 'absolute inset-0 z-[1] block h-full w-full rounded-none bg-transparent object-contain'
+                            : 'relative z-[1] h-[82%] w-auto max-h-[280px] max-w-[90%] rounded-3xl bg-background p-2.5 object-contain'
                       }
                       loading="lazy"
                       onError={() => p.logo && markFailed(p.logo)}
