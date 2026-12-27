@@ -15,5 +15,6 @@ export const profileTimeline = [
   { year: '2026 · 01',     title: 'Fork · nofx', org: 'GitHub', desc: '提交 commit 到开源 AI 交易操作系统，加入社区。' },
   { year: '2026 · 01 — 至今', title: 'Vibe Coding 工程师', org: '自我定位', desc: '让 AI 写代码，我负责 vibe、验收和较真——完美主义依然在线。' },
   { year: '2026 · 08 — 至今', title: 'Hugo 主题 Lumenveil', org: 'Hugo · 开源 GPL-3.0', desc: '从零设计并开发 Hugo 博客主题 Lumenveil，主打玻璃质感 + 极光背景 + 长文阅读体验。' },
-  { year: '2026 · 12 — 至今', title: 'Hugo 主题 Quire', org: 'Hugo · 开源 GPL-3.0', desc: '主题重做为 Quire：shadcn UI 组件库、浅色/深色，重做归档页与娱乐页。' }
+  { year: '2026 · 12 — 至今', title: 'Hugo 主题 Quire', org: 'Hugo · 开源 GPL-3.0', desc: '主题重做为 Quire：shadcn UI 组件库、浅色/深色，重做归档页与娱乐页。' },
+  { year: '2026 · 12 — 至今', title: 'Komari & Nezha 主题 Celadon', org: 'Ant Design · 开源 MIT', desc: '为 Komari 与 Nezha 打造的状态页主题：基于 Ant Design 6 + Recharts 3，浅色/深色、四语言，节点负载 / 延迟 / 在线图表。' }
 ]
