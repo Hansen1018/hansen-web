@@ -11,11 +11,11 @@ import type { Project } from './index'
 export const profileProjects: Project[] = [
   {
     title:    'celadon-theme',
-    desc:     '自己写的 Komari & Nezha 状态页主题：基于 Ant Design 6 + Recharts 3，浅色/深色、四语言，节点负载 / 延迟 / 在线图表，MIT。',
-    tags:     ['Komari', 'Nezha', 'Ant Design', 'Recharts', 'MIT'],
+    desc:     '自己写的 Komari & Nezha 状态页主题：本地 shadcn/ui 风格组件（Radix UI + Tailwind CSS v4）+ Recharts 3，浅色/深色、四语言，节点负载 / 延迟 / 在线图表，MIT。',
+    tags:     ['Komari', 'Nezha', 'shadcn UI', 'Tailwind', 'MIT'],
     link:     'https://github.com/Hansen1018/celadon-theme',
     repo:     'https://github.com/Hansen1018/celadon-theme',
-    logo:     'https://raw.githubusercontent.com/Hansen1018/celadon-theme/main/docs/brand/banner.png',
+    logo:     'https://raw.githubusercontent.com/Hansen1018/celadon-theme/v0.2.0/docs/brand/banner.png',
     logoFit:  'contain',
     year:     2026,
     featured: true,
