@@ -1,7 +1,27 @@
+'use client'
+
+import { useEffect, useState } from 'react'
 import { profile } from '@/data/profile'
 import { socialIconPaths } from './socialIcons'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+
+/**
+ * The copyright year is only known on the client. Reading
+ * `new Date().getFullYear()` during render bakes the build year into the
+ * static export, so after New Year the server text and the client value
+ * differ and React 19's hydration recovery re-renders the root (dropping
+ * the imperatively-set data-theme). Read the year after mount instead.
+ */
+function CopyrightYear() {
+  const [year, setYear] = useState<number | null>(null)
+
+  useEffect(() => {
+    setYear(new Date().getFullYear())
+  }, [])
+
+  return <>{year === null ? '' : `${year} `}</>
+}
 
 export default function ContactSection() {
   return (
@@ -62,7 +82,7 @@ export default function ContactSection() {
       </Card>
 
       <footer className="mt-12 flex items-center justify-center gap-2.5 font-mono text-xs leading-[normal] tracking-[0.04em] text-muted-foreground">
-        <span>© {new Date().getFullYear()} {profile.name}.</span>
+        <span>© <CopyrightYear />{profile.name}.</span>
         <span aria-hidden="true" className="text-muted-foreground/60">·</span>
         <span>Built with Next.js</span>
       </footer>
