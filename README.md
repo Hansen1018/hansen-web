@@ -39,7 +39,7 @@ Mobile menu drawer:
 - **Scroll-spy** — a single `IntersectionObserver` drives `SideNav` (desktop) and `MobileMenu` (mobile) through `NavController`
 - **Hero typewriter** — a `type → pause → delete` state machine with a `prefers-reduced-motion` guard
 - **Live blog feed** — client-side `fetch()` of `https://blog.hansendong.top/index.json` with `cache: "no-store"`, 5 min polling and a `visibilitychange` refresh; no build-time sync
-- **Projects grid** — selected-work cards from `src/data/profile/projects.ts`; featured cards span the full row, covers fall back to the title initial on error. Current entries: `hugo-theme-quire`, `hugo-theme-lumenveil`, `hansen-web`
+- **Projects grid** — selected-work cards from `src/data/profile/projects.ts`; featured cards span the full row, covers fall back to the title initial on error. Current entries: `celadon-theme`, `hugo-theme-quire`, `hugo-theme-lumenveil`, `hansen-web`
 - **Open Graph + JSON-LD** — metadata API, `Person` + `WebSite` + `WebPage` structured data, canonical URL, sitemap, robots and `llms.txt`
 - **Responsive** — mobile drawer, fluid layout, reduced-motion support
 

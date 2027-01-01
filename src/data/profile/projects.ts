@@ -10,13 +10,24 @@ import type { Project } from './index'
 
 export const profileProjects: Project[] = [
   {
+    title:    'celadon-theme',
+    desc:     '自己写的 Komari & Nezha 状态页主题：本地 shadcn/ui 风格组件（Radix UI + Tailwind CSS v4）+ Recharts 3，浅色/深色、四语言，节点负载 / 延迟 / 在线图表，MIT。',
+    tags:     ['Komari', 'Nezha', 'shadcn UI', 'Tailwind', 'MIT'],
+    link:     'https://github.com/Hansen1018/celadon-theme',
+    repo:     'https://github.com/Hansen1018/celadon-theme',
+    logo:     'https://raw.githubusercontent.com/Hansen1018/celadon-theme/v0.2.0/docs/brand/banner.png',
+    logoFit:  'contain',
+    year:     2026,
+    featured: true,
+  },
+  {
     title:    'hugo-theme-quire',
     desc:     '自己写的 Hugo 主题，本站正在用：shadcn UI 组件库、浅色/深色、归档页与娱乐页、搜索、相册，GPL-3.0。',
     tags:     ['Hugo', 'Theme', 'shadcn', 'CSS', 'GPL-3.0'],
     link:     'https://github.com/Hansen1018/hugo-theme-quire',
     repo:     'https://github.com/Hansen1018/hugo-theme-quire',
-    logo:     'https://raw.githubusercontent.com/Hansen1018/hugo-theme-quire/main/static/og.png',
-    logoFit:  'cover',
+    logo:     'https://raw.githubusercontent.com/Hansen1018/hugo-theme-quire/main/docs/brand/banner.png',
+    logoFit:  'contain',
     year:     2026,
     featured: true,
   },

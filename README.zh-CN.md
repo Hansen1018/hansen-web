@@ -39,7 +39,7 @@
 - **滚动监听（scroll-spy）** —— 一个 `IntersectionObserver` 通过 `NavController` 同时驱动 `SideNav`（桌面端）和 `MobileMenu`（移动端）
 - **Hero 打字机** —— `type → pause → delete` 状态机，带 `prefers-reduced-motion` 保护
 - **实时博客流** —— 客户端 `fetch()` `https://blog.hansendong.top/index.json`（`cache: "no-store"`），每 5 分钟轮询并在 `visibilitychange` 时刷新；构建期不做同步
-- **精选项目** —— 数据来自 `src/data/profile/projects.ts`；featured 卡片占满整行，封面加载失败时回退到项目首字母。当前条目：`hugo-theme-quire`、`hugo-theme-lumenveil`、`hansen-web`
+- **精选项目** —— 数据来自 `src/data/profile/projects.ts`；featured 卡片占满整行，封面加载失败时回退到项目首字母。当前条目：`celadon-theme`、`hugo-theme-quire`、`hugo-theme-lumenveil`、`hansen-web`
 - **Open Graph + JSON-LD** —— metadata API、`Person` + `WebSite` + `WebPage` 结构化数据、canonical、sitemap、robots 与 `llms.txt`
 - **响应式** —— 移动端抽屉、流式布局、reduced-motion 支持
 
